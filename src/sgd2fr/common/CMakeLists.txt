@@ -24,15 +24,11 @@ add_library(${PROJECT_NAME} STATIC)
 target_sources(${PROJECT_NAME}
     PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/position.c"
-        "${CMAKE_CURRENT_SOURCE_DIR}/resolution.c"
-        "${CMAKE_CURRENT_SOURCE_DIR}/semantic_version.c"
     PUBLIC
         "${CMAKE_CURRENT_SOURCE_DIR}/dllapi_define.inc"
         "${CMAKE_CURRENT_SOURCE_DIR}/dllapi_undef.inc"
 
-        "${CMAKE_CURRENT_SOURCE_DIR}/position.h"
-        "${CMAKE_CURRENT_SOURCE_DIR}/resolution.h"
-        "${CMAKE_CURRENT_SOURCE_DIR}/semantic_version.h")
+        "${CMAKE_CURRENT_SOURCE_DIR}/position.h")
 
 target_compile_definitions(${PROJECT_NAME} PRIVATE NOMINMAX)
 target_include_directories(${PROJECT_NAME}

@@ -81,29 +81,11 @@ AbstractVersionPatch* SetTileCullingBoundPatch::InitPatch() {
 
   GameVersion running_game_version = GetRunning();
   switch (running_game_version) {
-    case GameVersion::k1_07Beta:
-    case GameVersion::k1_07:
-    case GameVersion::k1_08:
-    case GameVersion::k1_09:
-    case GameVersion::k1_09B:
     case GameVersion::k1_09D:
-    case GameVersion::k1_10Beta:
-    case GameVersion::k1_10SBeta:
-    case GameVersion::k1_10:
-    case GameVersion::kClassic1_14A:
-    case GameVersion::kLod1_14A:
-    case GameVersion::kClassic1_14B:
-    case GameVersion::kLod1_14B:
-    case GameVersion::kClassic1_14C:
-    case GameVersion::kLod1_14C:
-    case GameVersion::kClassic1_14D:
     case GameVersion::kLod1_14D: {
       return new SetTileCullingBoundPatch_1_07();
     }
 
-    case GameVersion::k1_11:
-    case GameVersion::k1_12A:
-    case GameVersion::k1_13ABeta:
     case GameVersion::k1_13C:
     case GameVersion::k1_13D: {
       return new SetTileCullingBoundPatch_1_11();

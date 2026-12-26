@@ -57,6 +57,22 @@ namespace {
 
 static bool is_loaded = false;
 
+// The game versions that D2DX enables the resolution mod for.
+static bool IsSupportedGameVersion() {
+  switch (::d2::game_version::GetRunning()) {
+    case ::d2::GameVersion::k1_09D:
+    case ::d2::GameVersion::k1_13C:
+    case ::d2::GameVersion::k1_13D:
+    case ::d2::GameVersion::kLod1_14D: {
+      return true;
+    }
+
+    default: {
+      return false;
+    }
+  }
+}
+
 static sgd2fr::patches::Patches& GetPatches() {
   static sgd2fr::patches::Patches patches;
 
@@ -75,7 +91,7 @@ void Sgd2fml_Mod_OnLoadMpqs() {
     EnforceTimeLimit();
   }
 
-  if (is_loaded) {
+  if (is_loaded || !IsSupportedGameVersion()) {
     return;
   }
 

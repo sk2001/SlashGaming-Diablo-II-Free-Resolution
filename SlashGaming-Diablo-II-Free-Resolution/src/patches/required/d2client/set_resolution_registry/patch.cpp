@@ -72,18 +72,15 @@ SetResolutionRegistryPatch::InitPatch() {
   ::d2::GameVersion running_game_version = ::d2::game_version::GetRunning();
 
   switch (running_game_version) {
-    case ::d2::GameVersion::k1_09D:
-    case ::d2::GameVersion::k1_10: {
+    case ::d2::GameVersion::k1_09D: {
       return new SetResolutionRegistryPatch_1_09D();
     }
 
-    case ::d2::GameVersion::k1_12A:
     case ::d2::GameVersion::k1_13C:
     case ::d2::GameVersion::k1_13D: {
       return new SetResolutionRegistryPatch_1_13C();
     }
 
-    case ::d2::GameVersion::kLod1_14C:
     case ::d2::GameVersion::kLod1_14D: {
       return new SetResolutionRegistryPatch_Lod1_14C();
     }

@@ -49,7 +49,6 @@
 
 #include <sgd2mapi.hpp>
 #include "patch_1_13c.hpp"
-#include "patch_lod_1_14c.hpp"
 #include "patch_lod_1_14d.hpp"
 
 namespace sgd2fr {
@@ -76,10 +75,6 @@ ResizeWindowOnMaximizePatch::InitPatch() {
     case ::d2::GameVersion::k1_13C:
     case ::d2::GameVersion::k1_13D: {
       return new ResizeWindowOnMaximizePatch_1_13C();
-    }
-
-    case ::d2::GameVersion::kLod1_14C: {
-      return new ResizeWindowOnMaximizePatch_Lod1_14C();
     }
 
     case ::d2::GameVersion::kLod1_14D: {
