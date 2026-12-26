@@ -18,6 +18,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: recursive
+          lfs: true
 
       # The tag, the DLL version resource and the changelog must agree.
       - name: Check the version and write the release notes
