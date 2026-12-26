@@ -45,6 +45,7 @@
 
 #include "sgd2fr/common/resolution_test.h"
 
+#include <errno.h>
 #include <wchar.h>
 
 #include <CuTest.h>
@@ -375,6 +376,16 @@ static void ToWString_ReturnsString(CuTest* tc) {
   CuAssertIntEquals(tc, 7, length);
 }
 
+static void FromString_StaleErrno_ReturnsResolution(CuTest* tc) {
+  struct Resolution resolution;
+  struct Resolution* result;
+
+  errno = ERANGE;
+  result = Resolution_FromString(&resolution, "640x480");
+
+  CuAssertPtrNotNull(tc, result);
+}
+
 /**
  * External
  */
@@ -426,6 +437,7 @@ CuSuite* Resolution_GetTestSuite() {
 
   SUITE_ADD_TEST(suite, ToString_ReturnsString);
   SUITE_ADD_TEST(suite, ToWString_ReturnsString);
+  SUITE_ADD_TEST(suite, FromString_StaleErrno_ReturnsResolution);
 
   return suite;
 }

@@ -47,6 +47,8 @@
 
 #include <stddef.h>
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include <fcntl.h>
 #include <io.h>
 #include <wchar.h>
@@ -101,7 +103,7 @@ static FILE* CfgConfig_wfopen_w(const wchar_t* path) {
       GENERIC_WRITE,
       0,
       NULL,
-      OPEN_ALWAYS,
+      CREATE_ALWAYS,
       FILE_ATTRIBUTE_NORMAL,
       NULL);
   if (file == INVALID_HANDLE_VALUE) {
@@ -152,7 +154,8 @@ static void* AllocForFile(FILE* file, size_t* file_size) {
     goto error;
   }
 
-  buffer = malloc(file_size_as_long);
+  /* One extra byte for the null terminator. */
+  buffer = malloc(file_size_as_long + 1);
   if (buffer == NULL) {
     goto error;
   }
@@ -199,6 +202,7 @@ struct CfgConfig* CfgConfig_Read(
 
   FILE* file;
   size_t file_size;
+  size_t read_size;
   char* buffer;
   cJSON* json_entries;
 
@@ -212,10 +216,12 @@ struct CfgConfig* CfgConfig_Read(
     goto error_close_file;
   }
 
-  fread(buffer, sizeof(buffer[0]), file_size + 1, file);
-  if (!feof(file)) {
+  /* Text mode translates CRLF, so fewer chars than file_size may be read. */
+  read_size = fread(buffer, sizeof(buffer[0]), file_size, file);
+  if (ferror(file)) {
     goto error_free_buffer;
   }
+  buffer[read_size] = '\0';
 
   json_entries = cJSON_Parse(buffer);
   from_json_result = CfgEntries_FromV1Json(&config->entries, json_entries);

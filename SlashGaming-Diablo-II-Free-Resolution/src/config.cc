@@ -46,10 +46,13 @@
 #include "config.hpp"
 
 #include <array>
+#include <charconv>
 #include <filesystem>
 #include <fstream>
 #include <mutex>
+#include <optional>
 #include <string>
+#include <system_error>
 
 #include <mdc/error/exit_on_error.hpp>
 #include <mdc/wchar_t/filew.h>
@@ -299,6 +302,7 @@ bool AddMissingConfigEntries(
 
   int major_version_b = config_reader.GetIntOrDefault(
       std::numeric_limits<int>::min(),
+      kMainEntryKey,
       kMetaDataKey,
       kMajorVersionBKey
   );
@@ -628,18 +632,46 @@ mjsoni::RapidJsonConfigReader& GetConfigReader() {
   return config_reader;
 }
 
-Resolution GetResolutionFromString(std::string_view resolution_str) {
-  std::string::size_type split_index = resolution_str.find('x');
+std::optional<int> GetDimensionFromString(std::string_view dimension_str) {
+  constexpr std::string_view kWhitespace = " \t\r\n";
 
-  int resolution_width = std::atoi(
-      resolution_str.substr(0, split_index).data()
+  std::size_t first_index = dimension_str.find_first_not_of(kWhitespace);
+  if (first_index == std::string_view::npos) {
+    return std::nullopt;
+  }
+
+  std::size_t last_index = dimension_str.find_last_not_of(kWhitespace);
+  const char* first = dimension_str.data() + first_index;
+  const char* last = dimension_str.data() + last_index + 1;
+
+  int dimension = 0;
+  auto [end, error] = std::from_chars(first, last, dimension);
+  if (error != std::errc() || end != last || dimension <= 0) {
+    return std::nullopt;
+  }
+
+  return dimension;
+}
+
+std::optional<Resolution> GetResolutionFromString(
+    std::string_view resolution_str
+) {
+  std::size_t split_index = resolution_str.find('x');
+  if (split_index == std::string_view::npos) {
+    return std::nullopt;
+  }
+
+  std::optional<int> width = GetDimensionFromString(
+      resolution_str.substr(0, split_index)
   );
-
-  int resolution_height = std::atoi(
-      resolution_str.substr(split_index + 1).data()
+  std::optional<int> height = GetDimensionFromString(
+      resolution_str.substr(split_index + 1)
   );
+  if (!width || !height) {
+    return std::nullopt;
+  }
 
-  return { resolution_width, resolution_height };
+  return Resolution{ *width, *height };
 }
 
 } // namespace
@@ -664,9 +696,12 @@ const std::vector<Resolution>& GetIngameResolutions() {
         std::set<Resolution> sorted_distinct_ingame_resolutions;
 
         for (const std::string& resolution_str : ingame_resolutions_str) {
-          sorted_distinct_ingame_resolutions.insert(
-              GetResolutionFromString(resolution_str)
-          );
+          // Invalid entries are ignored.
+          std::optional<Resolution> resolution =
+              GetResolutionFromString(resolution_str);
+          if (resolution) {
+            sorted_distinct_ingame_resolutions.insert(*resolution);
+          }
         }
 
         ingame_resolutions = std::vector(
@@ -694,6 +729,8 @@ Resolution GetMainMenuResolution() {
 
         main_menu_resolution = GetResolutionFromString(
             main_menu_resolution_str
+        ).value_or(
+            GetResolutionFromString(kDefaultMainMenuResolution).value()
         );
       }
   );

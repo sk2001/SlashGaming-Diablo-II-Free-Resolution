@@ -305,13 +305,8 @@ const char* CfgIngameResolutions_GetJsonKey(size_t* length) {
 }
 
 void CfgIngameResolutions_RemoveFromJson(cJSON* object) {
-  const char* key;
-  cJSON* resolutions_json;
-  int i;
-
   assert(object != NULL);
 
-  resolutions_json =
-      cJSON_GetObjectItem(object, CfgIngameResolutions_kJsonKey);
-  cJSON_Delete(resolutions_json);
+  cJSON_DeleteItemFromObjectCaseSensitive(
+      object, CfgIngameResolutions_kJsonKey);
 }

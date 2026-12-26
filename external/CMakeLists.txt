@@ -186,6 +186,9 @@ cmake_minimum_required(VERSION 3.11)
 
 include(FetchContent)
 
+# cJSON only defines the cjson-static target when this option is enabled.
+set(BUILD_SHARED_AND_STATIC_LIBS ON CACHE BOOL "" FORCE)
+
 FetchContent_Declare(cjson-static
     SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/cjson"
 )
