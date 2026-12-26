@@ -1,11 +1,22 @@
 # SGD2FreeRes Changelog
 
 ## SGD2FreeRes 3.1.0.0 (Not yet available)
-- Refactor and compile on Visual C++ 6.0.
-  - Improve compatability with every Windows system that can play
-    Diablo II.
-  - Remove requirement to install C/C++ runtime files, as they are
-    included with every Windows since Windows 95 OSR 2.
+- Reduce the project to what D2DX needs.
+  - Support 1.09D, 1.13C, 1.13D, and 1.14D only. Other versions are
+    left unmodified.
+  - Support the Glide video mode through D2DX only. The GDI,
+    DirectDraw, Direct3D, D2GL, Sven's Glide wrapper, and nGlide
+    support is removed.
+  - Remove the customizable asset paths.
+- Remove the requirement to install the Visual C++ Redistributable, by
+  linking the C/C++ runtime statically.
+- Name the config file after the DLL. SGD2FreeRes.dll still reads
+  SGD2FreeResolution.json.
+- Fix config versions being rewritten on every read.
+- Ignore invalid resolution strings, and fall back to 640x480 and
+  800x600 instead of crashing when no ingame resolution is usable.
+- Stop with an error message instead of undefined behavior when a patch
+  has no data for the game version.
 
 ## SGD2FreeRes 3.0.4.0 (April 15, 2023)
 - Add support for the D2GL Glide and DDraw wrappers. Credits to

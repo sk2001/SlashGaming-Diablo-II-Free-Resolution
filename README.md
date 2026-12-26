@@ -1,7 +1,7 @@
 # SlashGaming Diablo II Free Resolution (SGD2FreeRes)
 This is a project aimed at modding Diablo II to support any resolution.
 
-This is a reduced version of SGD2FreeRes that only contains what [D2DX](https://github.com/bolrog/d2dx) needs.
+This is a modified version of [SlashGaming Diablo II Free Resolution](https://github.com/mir-diablo-ii-tools/SlashGaming-Diablo-II-Free-Resolution) by Mir Drualga, changed by sk2001 starting on December 26, 2026. It is reduced to what [D2DX](https://github.com/bolrog/d2dx) needs; see [CHANGELOG.md](CHANGELOG.md) for the changes. Please do not report its problems to the original author.
 
 ## Features
 - Enables selecting user-specified resolutions from the Video Options menu.
