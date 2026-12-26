@@ -57,7 +57,6 @@
 #include "../config.hpp"
 #include "../compile_time_switch.hpp"
 #include "checksum_hash.h"
-#include "ddraw_version.hpp"
 
 namespace sgd2fr {
 namespace {
@@ -351,29 +350,6 @@ const std::vector<Resolution>& SelectLocalOrOnlineResolutions() {
   }
 }
 
-const std::set<Resolution>& GetStandardResolutions() {
-  static std::once_flag init_once_flag;
-  static std::set<Resolution> standard_resolutions;
-
-  std::call_once(
-      init_once_flag,
-      [=] () {
-        DEVMODEW dev_mode;
-        dev_mode.dmSize = sizeof(dev_mode);
-
-        for (DWORD i = 0; EnumDisplaySettingsW(nullptr, i, &dev_mode); i += 1) {
-          Resolution resolution = {
-            static_cast<int>(dev_mode.dmPelsWidth),
-            static_cast<int>(dev_mode.dmPelsHeight)
-          };
-          standard_resolutions.insert(resolution);
-        }
-      }
-  );
-
-  return standard_resolutions;
-}
-
 const std::vector<Resolution>& GetNonCrashingIngameResolutions() {
   static std::mutex check_mutex;
   static std::unique_ptr init_once_flag = std::make_unique<std::once_flag>();
@@ -392,25 +368,7 @@ const std::vector<Resolution>& GetNonCrashingIngameResolutions() {
   std::call_once(
       *init_once_flag,
       [&] () {
-        ::d2::VideoMode current_video_mode = ::d2::d2gfx::GetVideoMode();
-        const std::vector<Resolution>& selected_ingame_resolutions =
-            SelectLocalOrOnlineResolutions();
-
-        non_crashing_ingame_resolutions.clear();
-
-        if (current_video_mode == ::d2::VideoMode::kDirect3D
-            || (current_video_mode == ::d2::VideoMode::kDirectDraw
-                && ddraw_version::GetRunning() != DDrawVersion::kCnC
-                && ddraw_version::GetRunning() != DDrawVersion::kD2gl)) {
-          std::copy_if(
-              selected_ingame_resolutions.cbegin(),
-              selected_ingame_resolutions.cend(),
-              std::back_inserter(non_crashing_ingame_resolutions),
-              &IsStandardResolution
-          );
-        } else {
-          non_crashing_ingame_resolutions = selected_ingame_resolutions;
-        }
+        non_crashing_ingame_resolutions = SelectLocalOrOnlineResolutions();
 
         // Callers require at least one resolution.
         if (non_crashing_ingame_resolutions.empty()) {
@@ -471,10 +429,6 @@ Resolution GetIngameResolutionFromId(std::size_t id) {
       : id - 2;
 
   return ingame_resolutions.at(ingame_resolution_index);
-}
-
-bool IsStandardResolution(const Resolution& resolution) {
-  return GetStandardResolutions().contains(resolution);
 }
 
 Resolution GetVideoModeDisplayResolution() {

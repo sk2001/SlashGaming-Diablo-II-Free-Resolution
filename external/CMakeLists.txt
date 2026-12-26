@@ -186,13 +186,6 @@ cmake_minimum_required(VERSION 3.11)
 
 include(FetchContent)
 
-# cJSON only defines the cjson-static target when this option is enabled.
-set(BUILD_SHARED_AND_STATIC_LIBS ON CACHE BOOL "" FORCE)
-
-FetchContent_Declare(cjson-static
-    SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/cjson"
-)
-
 FetchContent_Declare(MDC
     SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/MirD-Common-C"
 )
@@ -209,6 +202,4 @@ add_library(rapidjson INTERFACE)
 target_include_directories(rapidjson INTERFACE
       "${CMAKE_CURRENT_SOURCE_DIR}/rapidjson/include/")
 
-FetchContent_MakeAvailable(MDC SGD2MAPI cjson-static)
-
-add_subdirectory("cutest-1.5")
+FetchContent_MakeAvailable(MDC SGD2MAPI)

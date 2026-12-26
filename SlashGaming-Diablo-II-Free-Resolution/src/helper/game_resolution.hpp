@@ -84,8 +84,6 @@ std::size_t GetMaxIngameResolutionId();
 
 std::size_t GetNumIngameResolutions();
 Resolution GetIngameResolutionFromId(std::size_t id);
-bool IsStandardResolution(const Resolution& resolution);
-
 /**
  * Returns the display resolution using the global variables
  * corresponding to the current video mode.
