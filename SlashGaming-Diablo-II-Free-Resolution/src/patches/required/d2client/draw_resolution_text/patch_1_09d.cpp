@@ -46,6 +46,8 @@
 #include "patch_1_09d.hpp"
 
 #include <stddef.h>
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 extern "C" {
 
@@ -85,14 +87,8 @@ DrawResolutionTextPatch_1_09D::GetPatchAddressAndSize01() {
       );
     }
 
-    case ::d2::GameVersion::k1_10: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x68AAD
-          ),
-          0x68AB3 - 0x68AAD
-      );
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }

@@ -105,86 +105,54 @@ constexpr ::std::string_view kDefaultCustomMpqPath =
     "SGD2FreeRes.mpq";
 
 // Draw variables.
-constexpr std::string_view kScreenBackgroundImagePathKey =
-    "Screen Background Image Path";
 constexpr std::string_view kDefaultScreenBackgroundImagePath =
     "data\\SGD2FreeResolution\\ui\\panel\\D2MRStoneBack";
 
 // Left screen border images
-constexpr std::string_view kCustomLeftScreenBorderLeftImagePathKey =
-    "Left Screen Border Left Image Path";
 constexpr std::string_view kDefaultCustomLeftScreenBorderLeftImagePath =
     "data\\SGD2FreeResolution\\ui\\panel\\NeoD2MRFancyBorderInterfaceLeft";
 
-constexpr std::string_view kCustomLeftScreenBorderTopImagePathKey =
-    "Left Screen Border Top Image Path";
 constexpr std::string_view kDefaultCustomLeftScreenBorderTopImagePath =
     "data\\SGD2FreeResolution\\ui\\panel\\NeoD2MRFancyBorderTopLeft";
 
-constexpr std::string_view kCustomLeftScreenBorderTopRightImagePathKey =
-    "Left Screen Border Top Right Image Path";
 constexpr std::string_view kDefaultCustomLeftScreenBorderTopRightImagePath =
     "data\\SGD2FreeResolution\\ui\\panel\\NeoD2MRFancyBorderCornerTopLeft";
 
-constexpr std::string_view kCustomLeftScreenBorderBottomImagePathKey =
-    "Left Screen Border Bottom Image Path";
 constexpr std::string_view kDefaultCustomLeftScreenBorderBottomImagePath =
     "data\\SGD2FreeResolution\\ui\\panel\\NeoD2MRFancyBorderBottomLeft";
 
-constexpr std::string_view kCustomLeftScreenBorderBottomRightImagePathKey =
-    "Left Screen Border Bottom Right Image Path";
 constexpr std::string_view kDefaultCustomLeftScreenBorderBottomRightImagePath =
     "data\\SGD2FreeResolution\\ui\\panel\\NeoD2MRFancyBorderCornerBottomLeft";
 
 // Right screen border images
-constexpr std::string_view kCustomRightScreenBorderRightImagePathKey =
-    "Right Screen Border Right Image Path";
 constexpr std::string_view kDefaultCustomRightScreenBorderRightImagePath =
     "data\\SGD2FreeResolution\\ui\\panel\\NeoD2MRFancyBorderInterfaceRight";
 
-constexpr std::string_view kCustomRightScreenBorderTopImagePathKey =
-    "Right Screen Border Top Image Path";
 constexpr std::string_view kDefaultCustomRightScreenBorderTopImagePath =
     "data\\SGD2FreeResolution\\ui\\panel\\NeoD2MRFancyBorderTopRight";
 
-constexpr std::string_view kCustomRightScreenBorderTopLeftImagePathKey =
-    "Right Screen Border Top Left Image Path";
 constexpr std::string_view kDefaultCustomRightScreenBorderTopLeftImagePath =
     "data\\SGD2FreeResolution\\ui\\panel\\NeoD2MRFancyBorderCornerTopRight";
 
-constexpr std::string_view kCustomRightScreenBorderBottomImagePathKey =
-    "Right Screen Border Bottom Image Path";
 constexpr std::string_view kDefaultCustomRightScreenBorderBottomImagePath =
     "data\\SGD2FreeResolution\\ui\\panel\\NeoD2MRFancyBorderBottomRight";
 
-constexpr std::string_view kCustomRightScreenBorderBottomLeftImagePathKey =
-    "Right Screen Border Bottom Left Image Path";
 constexpr std::string_view kDefaultCustomRightScreenBorderBottomLeftImagePath =
     "data\\SGD2FreeResolution\\ui\\panel\\NeoD2MRFancyBorderCornerBottomRight";
 
-constexpr std::string_view kScreenBorderHorizontalRibbonImagePathKey =
-    "Screen Border Horizontal Ribbon";
 constexpr std::string_view kDefaultScreenBorderHorizontalRibbonImagePath =
     "data\\SGD2FreeResolution\\ui\\panel\\D2MRFancyHorizontalBar";
 
-constexpr std::string_view kScreenBorderVerticalRibbonImagePathKey =
-    "Screen Border Vertical Ribbon";
 constexpr std::string_view kDefaultScreenBorderVerticalRibbonImagePath =
     "data\\SGD2FreeResolution\\ui\\panel\\D2MRFancyVerticalBar";
 
 // Interface Bar Background
-constexpr std::string_view kInterfaceBarBackgroundCenterImagePathKey =
-    "Interface Bar Background Center Image Path";
 constexpr std::string_view kDefaultInterfaceBarBackgroundCenterImagePath =
     "data\\SGD2FreeResolution\\ui\\panel\\D2MRFancyPanelInvertHorizontalBar";
 
-constexpr std::string_view kInterfaceBarBackgroundLeftImagePathKey =
-    "Interface Bar Background Left Image Path";
 constexpr std::string_view kDefaultInterfaceBarBackgroundLeftImagePath =
     "data\\SGD2FreeResolution\\ui\\panel\\D2MRFancyPanelInvertLeft";
 
-constexpr std::string_view kInterfaceBarBackgroundRightImagePathKey =
-    "Interface Bar Background Right Image Path";
 constexpr std::string_view kDefaultInterfaceBarBackgroundRightImagePath =
     "data\\SGD2FreeResolution\\ui\\panel\\D2MRFancyPanelInvertRight";
 
@@ -203,8 +171,39 @@ constexpr bool kDefaultIs800InterfaceBarEnabled = true;
 
 std::map<std::string, std::once_flag> once_flags_by_json_keys;
 
+// The config file is named after this DLL, so that a renamed copy (such as the
+// one that D2DX embeds) does not share its config with a regular installation.
+std::filesystem::path DetermineConfigPath() {
+  static constexpr const wchar_t* kDefaultConfigPath =
+      L"SGD2FreeResolution.json";
+
+  HMODULE module_handle = nullptr;
+  BOOL is_module_found = GetModuleHandleExW(
+      GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS
+          | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+      reinterpret_cast<LPCWSTR>(&DetermineConfigPath),
+      &module_handle
+  );
+  if (!is_module_found) {
+    return kDefaultConfigPath;
+  }
+
+  wchar_t module_path[MAX_PATH];
+  DWORD length = GetModuleFileNameW(module_handle, module_path, MAX_PATH);
+  if (length == 0 || length >= MAX_PATH) {
+    return kDefaultConfigPath;
+  }
+
+  std::filesystem::path name = std::filesystem::path(module_path).stem();
+  if (_wcsicmp(name.c_str(), L"SGD2FreeRes") == 0) {
+    return kDefaultConfigPath;
+  }
+
+  return name += L".json";
+}
+
 const std::filesystem::path& GetConfigPath() {
-  static std::filesystem::path kConfigPath = "SGD2FreeResolution.json";
+  static const std::filesystem::path kConfigPath = DetermineConfigPath();
   return kConfigPath;
 }
 
@@ -421,136 +420,6 @@ bool AddMissingConfigEntries(
           kDefaultCustomMpqPath.data(),
           kMainEntryKey,
           kCustomMpqPathKey
-      );
-    }
-  }
-
-  if constexpr (kIsAssetsPathCustomizable) {
-    if (!config_reader.HasString(kMainEntryKey, kScreenBackgroundImagePathKey)) {
-      config_reader.SetDeepString(
-          kDefaultScreenBackgroundImagePath.data(),
-          kMainEntryKey,
-          kScreenBackgroundImagePathKey
-      );
-    }
-
-    if (!config_reader.HasString(kMainEntryKey, kCustomLeftScreenBorderLeftImagePathKey)) {
-      config_reader.SetDeepString(
-          kDefaultCustomLeftScreenBorderLeftImagePath.data(),
-          kMainEntryKey,
-          kCustomLeftScreenBorderLeftImagePathKey
-      );
-    }
-
-    if (!config_reader.HasString(kMainEntryKey, kCustomLeftScreenBorderTopImagePathKey)) {
-      config_reader.SetDeepString(
-          kDefaultCustomLeftScreenBorderTopImagePath.data(),
-          kMainEntryKey,
-          kCustomLeftScreenBorderTopImagePathKey
-      );
-    }
-
-    if (!config_reader.HasString(kMainEntryKey, kCustomLeftScreenBorderTopRightImagePathKey)) {
-      config_reader.SetDeepString(
-          kDefaultCustomLeftScreenBorderTopRightImagePath.data(),
-          kMainEntryKey,
-          kCustomLeftScreenBorderTopRightImagePathKey
-      );
-    }
-
-    if (!config_reader.HasString(kMainEntryKey, kCustomLeftScreenBorderBottomImagePathKey)) {
-      config_reader.SetDeepString(
-          kDefaultCustomLeftScreenBorderBottomImagePath.data(),
-          kMainEntryKey,
-          kCustomLeftScreenBorderBottomImagePathKey
-      );
-    }
-
-    if (!config_reader.HasString(kMainEntryKey, kCustomLeftScreenBorderBottomRightImagePathKey)) {
-      config_reader.SetDeepString(
-          kDefaultCustomLeftScreenBorderBottomRightImagePath.data(),
-          kMainEntryKey,
-          kCustomLeftScreenBorderBottomRightImagePathKey
-      );
-    }
-
-    if (!config_reader.HasString(kMainEntryKey, kCustomRightScreenBorderRightImagePathKey)) {
-      config_reader.SetDeepString(
-          kDefaultCustomRightScreenBorderRightImagePath.data(),
-          kMainEntryKey,
-          kCustomRightScreenBorderRightImagePathKey
-      );
-    }
-
-    if (!config_reader.HasString(kMainEntryKey, kCustomRightScreenBorderTopImagePathKey)) {
-      config_reader.SetDeepString(
-          kDefaultCustomRightScreenBorderTopImagePath.data(),
-          kMainEntryKey,
-          kCustomRightScreenBorderTopImagePathKey
-      );
-    }
-
-    if (!config_reader.HasString(kMainEntryKey, kCustomRightScreenBorderTopLeftImagePathKey)) {
-      config_reader.SetDeepString(
-          kDefaultCustomRightScreenBorderTopLeftImagePath.data(),
-          kMainEntryKey,
-          kCustomRightScreenBorderTopLeftImagePathKey
-      );
-    }
-
-    if (!config_reader.HasString(kMainEntryKey, kCustomRightScreenBorderBottomImagePathKey)) {
-      config_reader.SetDeepString(
-          kDefaultCustomRightScreenBorderBottomImagePath.data(),
-          kMainEntryKey,
-          kCustomRightScreenBorderBottomImagePathKey
-      );
-    }
-
-    if (!config_reader.HasString(kMainEntryKey, kCustomRightScreenBorderBottomLeftImagePathKey)) {
-      config_reader.SetDeepString(
-          kDefaultCustomRightScreenBorderBottomLeftImagePath.data(),
-          kMainEntryKey,
-          kCustomRightScreenBorderBottomLeftImagePathKey
-      );
-    }
-
-    if (!config_reader.HasString(kMainEntryKey, kScreenBorderHorizontalRibbonImagePathKey)) {
-      config_reader.SetDeepString(
-          kDefaultScreenBorderHorizontalRibbonImagePath.data(),
-          kMainEntryKey,
-          kScreenBorderHorizontalRibbonImagePathKey
-      );
-    }
-
-    if (!config_reader.HasString(kMainEntryKey, kScreenBorderVerticalRibbonImagePathKey)) {
-      config_reader.SetDeepString(
-          kDefaultScreenBorderVerticalRibbonImagePath.data(),
-          kMainEntryKey,
-          kScreenBorderVerticalRibbonImagePathKey
-      );
-    }
-
-    if (!config_reader.HasString(kMainEntryKey, kInterfaceBarBackgroundCenterImagePathKey)) {
-      config_reader.SetDeepString(
-          kDefaultInterfaceBarBackgroundCenterImagePath.data(),
-          kMainEntryKey,
-          kInterfaceBarBackgroundCenterImagePathKey
-      );
-    }
-
-    if (!config_reader.HasString(kMainEntryKey, kInterfaceBarBackgroundLeftImagePathKey)) {
-      config_reader.SetDeepString(
-          kDefaultInterfaceBarBackgroundLeftImagePath.data(),
-          kMainEntryKey,
-          kInterfaceBarBackgroundLeftImagePathKey
-      );
-    }
-
-    if (!config_reader.HasString(kMainEntryKey, kInterfaceBarBackgroundRightImagePathKey)) {
-      config_reader.SetDeepString(
-          kDefaultInterfaceBarBackgroundRightImagePath.data(),
-          kMainEntryKey,
-          kInterfaceBarBackgroundRightImagePathKey
       );
     }
   }
@@ -789,339 +658,67 @@ void SetIngameResolutionMode(unsigned int resolution_mode) {
 }
 
 std::string_view GetScreenBackgroundImagePath() {
-  if constexpr (!kIsAssetsPathCustomizable) {
-    return kDefaultScreenBackgroundImagePath;
-  }
-
-  static std::string screen_background_image_path;
-
-  std::call_once(
-      GetOnceFlag(kMainEntryKey, kScreenBackgroundImagePathKey),
-      [=] () {
-        screen_background_image_path = GetConfigReader()
-            .GetString(
-                kMainEntryKey,
-                kScreenBackgroundImagePathKey
-            );
-      }
-  );
-
-  return screen_background_image_path;
+  return kDefaultScreenBackgroundImagePath;
 }
 
 std::string_view GetCustomLeftScreenBorderLeftImagePath() {
-  if constexpr (!kIsAssetsPathCustomizable) {
-    return kDefaultCustomLeftScreenBorderLeftImagePath;
-  }
-
-  static std::string screen_border_image_path;
-
-  std::call_once(
-      GetOnceFlag(kMainEntryKey, kCustomLeftScreenBorderLeftImagePathKey),
-      [=] () {
-        screen_border_image_path = GetConfigReader()
-            .GetString(
-                kMainEntryKey,
-                kCustomLeftScreenBorderLeftImagePathKey
-            );
-      }
-  );
-
-  return screen_border_image_path;
+  return kDefaultCustomLeftScreenBorderLeftImagePath;
 }
 
 std::string_view GetCustomLeftScreenBorderTopImagePath() {
-  if constexpr (!kIsAssetsPathCustomizable) {
-    return kDefaultCustomLeftScreenBorderTopImagePath;
-  }
-
-  static std::string screen_border_image_path;
-
-  std::call_once(
-      GetOnceFlag(kMainEntryKey, kCustomLeftScreenBorderTopImagePathKey),
-      [=] () {
-        screen_border_image_path = GetConfigReader()
-            .GetString(
-                kMainEntryKey,
-                kCustomLeftScreenBorderTopImagePathKey
-            );
-      }
-  );
-
-  return screen_border_image_path;
+  return kDefaultCustomLeftScreenBorderTopImagePath;
 }
 
 std::string_view GetCustomLeftScreenBorderTopRightImagePath() {
-  if constexpr (!kIsAssetsPathCustomizable) {
-    return kDefaultCustomLeftScreenBorderTopRightImagePath;
-  }
-
-  static std::string screen_border_image_path;
-
-  std::call_once(
-      GetOnceFlag(kMainEntryKey, kCustomLeftScreenBorderTopRightImagePathKey),
-      [=] () {
-        screen_border_image_path = GetConfigReader()
-            .GetString(
-                kMainEntryKey,
-                kCustomLeftScreenBorderTopRightImagePathKey
-            );
-      }
-  );
-
-  return screen_border_image_path;
+  return kDefaultCustomLeftScreenBorderTopRightImagePath;
 }
 
 std::string_view GetCustomLeftScreenBorderBottomImagePath() {
-  if constexpr (!kIsAssetsPathCustomizable) {
-    return kDefaultCustomLeftScreenBorderBottomImagePath;
-  }
-
-  static std::string screen_border_image_path;
-
-  std::call_once(
-      GetOnceFlag(kMainEntryKey, kCustomLeftScreenBorderBottomImagePathKey),
-      [=] () {
-        screen_border_image_path = GetConfigReader()
-            .GetString(
-                kMainEntryKey,
-                kCustomLeftScreenBorderBottomImagePathKey
-            );
-      }
-  );
-
-  return screen_border_image_path;
+  return kDefaultCustomLeftScreenBorderBottomImagePath;
 }
 
 std::string_view GetCustomLeftScreenBorderBottomRightImagePath() {
-  if constexpr (!kIsAssetsPathCustomizable) {
-    return kDefaultCustomLeftScreenBorderBottomRightImagePath;
-  }
-
-  static std::string screen_border_image_path;
-
-  std::call_once(
-      GetOnceFlag(kMainEntryKey, kCustomLeftScreenBorderBottomRightImagePathKey),
-      [=] () {
-        screen_border_image_path = GetConfigReader()
-            .GetString(
-                kMainEntryKey,
-                kCustomLeftScreenBorderBottomRightImagePathKey
-            );
-      }
-  );
-
-  return screen_border_image_path;
+  return kDefaultCustomLeftScreenBorderBottomRightImagePath;
 }
 
 std::string_view GetCustomRightScreenBorderRightImagePath() {
-  if constexpr (!kIsAssetsPathCustomizable) {
-    return kDefaultCustomRightScreenBorderRightImagePath;
-  }
-
-  static std::string screen_border_image_path;
-
-  std::call_once(
-      GetOnceFlag(kMainEntryKey, kCustomRightScreenBorderRightImagePathKey),
-      [=] () {
-        screen_border_image_path = GetConfigReader()
-            .GetString(
-                kMainEntryKey,
-                kCustomRightScreenBorderRightImagePathKey
-            );
-      }
-  );
-
-  return screen_border_image_path;
+  return kDefaultCustomRightScreenBorderRightImagePath;
 }
 
 std::string_view GetCustomRightScreenBorderTopImagePath() {
-  if constexpr (!kIsAssetsPathCustomizable) {
-    return kDefaultCustomRightScreenBorderTopImagePath;
-  }
-
-  static std::string screen_border_image_path;
-
-  std::call_once(
-      GetOnceFlag(kMainEntryKey, kCustomRightScreenBorderTopImagePathKey),
-      [=] () {
-        screen_border_image_path = GetConfigReader()
-            .GetString(
-                kMainEntryKey,
-                kCustomRightScreenBorderTopImagePathKey
-            );
-      }
-  );
-
-  return screen_border_image_path;
+  return kDefaultCustomRightScreenBorderTopImagePath;
 }
 
 std::string_view GetCustomRightScreenBorderTopLeftImagePath() {
-  if constexpr (!kIsAssetsPathCustomizable) {
-    return kDefaultCustomRightScreenBorderTopLeftImagePath;
-  }
-
-  static std::string screen_border_image_path;
-
-  std::call_once(
-      GetOnceFlag(kMainEntryKey, kCustomRightScreenBorderTopLeftImagePathKey),
-      [=] () {
-        screen_border_image_path = GetConfigReader()
-            .GetString(
-                kMainEntryKey,
-                kCustomRightScreenBorderTopLeftImagePathKey
-            );
-      }
-  );
-
-  return screen_border_image_path;
+  return kDefaultCustomRightScreenBorderTopLeftImagePath;
 }
 
 std::string_view GetCustomRightScreenBorderBottomImagePath() {
-  if constexpr (!kIsAssetsPathCustomizable) {
-    return kDefaultCustomRightScreenBorderBottomImagePath;
-  }
-
-  static std::string screen_border_image_path;
-
-  std::call_once(
-      GetOnceFlag(kMainEntryKey, kCustomRightScreenBorderBottomImagePathKey),
-      [=] () {
-        screen_border_image_path = GetConfigReader()
-            .GetString(
-                kMainEntryKey,
-                kCustomRightScreenBorderBottomImagePathKey
-            );
-      }
-  );
-
-  return screen_border_image_path;
+  return kDefaultCustomRightScreenBorderBottomImagePath;
 }
 
 std::string_view GetCustomRightScreenBorderBottomLeftImagePath() {
-  if constexpr (!kIsAssetsPathCustomizable) {
-    return kDefaultCustomRightScreenBorderBottomLeftImagePath;
-  }
-
-  static std::string screen_border_image_path;
-
-  std::call_once(
-      GetOnceFlag(kMainEntryKey, kCustomRightScreenBorderBottomLeftImagePathKey),
-      [=] () {
-        screen_border_image_path = GetConfigReader()
-            .GetString(
-                kMainEntryKey,
-                kCustomRightScreenBorderBottomLeftImagePathKey
-            );
-      }
-  );
-
-  return screen_border_image_path;
+  return kDefaultCustomRightScreenBorderBottomLeftImagePath;
 }
 
 std::string_view GetScreenBorderHorizontalRibbonImagePath() {
-  if constexpr (!kIsAssetsPathCustomizable) {
-    return kDefaultScreenBorderHorizontalRibbonImagePath;
-  }
-
-  static std::string screen_border_ribbon_image_path;
-
-  std::call_once(
-      GetOnceFlag(kMainEntryKey, kScreenBorderHorizontalRibbonImagePathKey),
-      [=] () {
-        screen_border_ribbon_image_path = GetConfigReader()
-            .GetString(
-                kMainEntryKey,
-                kScreenBorderHorizontalRibbonImagePathKey
-            );
-      }
-  );
-
-  return screen_border_ribbon_image_path;
+  return kDefaultScreenBorderHorizontalRibbonImagePath;
 }
 
 std::string_view GetScreenBorderVerticalRibbonImagePath() {
-  if constexpr (!kIsAssetsPathCustomizable) {
-    return kDefaultScreenBorderVerticalRibbonImagePath;
-  }
-
-  static std::string screen_border_ribbon_image_path;
-
-  std::call_once(
-      GetOnceFlag(kMainEntryKey, kScreenBorderVerticalRibbonImagePathKey),
-      [=] () {
-        screen_border_ribbon_image_path = GetConfigReader()
-            .GetString(
-                kMainEntryKey,
-                kScreenBorderVerticalRibbonImagePathKey
-            );
-      }
-  );
-
-  return screen_border_ribbon_image_path;
+  return kDefaultScreenBorderVerticalRibbonImagePath;
 }
 
 std::string_view GetInterfaceBarBackgroundCenterImagePath() {
-  if constexpr (!kIsAssetsPathCustomizable) {
-    return kDefaultInterfaceBarBackgroundCenterImagePath;
-  }
-
-  static std::string interface_bar_background_image_path;
-
-  std::call_once(
-      GetOnceFlag(kMainEntryKey, kInterfaceBarBackgroundCenterImagePathKey),
-      [=] () {
-        interface_bar_background_image_path = GetConfigReader()
-            .GetString(
-                kMainEntryKey,
-                kInterfaceBarBackgroundCenterImagePathKey
-            );
-      }
-  );
-
-  return interface_bar_background_image_path;
+  return kDefaultInterfaceBarBackgroundCenterImagePath;
 }
 
 std::string_view GetInterfaceBarBackgroundLeftImagePath() {
-  if constexpr (!kIsAssetsPathCustomizable) {
-    return kDefaultInterfaceBarBackgroundLeftImagePath;
-  }
-
-  static std::string interface_bar_background_image_path;
-
-  std::call_once(
-      GetOnceFlag(kMainEntryKey, kInterfaceBarBackgroundLeftImagePathKey),
-      [=] () {
-        interface_bar_background_image_path = GetConfigReader()
-            .GetString(
-                kMainEntryKey,
-                kInterfaceBarBackgroundLeftImagePathKey
-            );
-      }
-  );
-
-  return interface_bar_background_image_path;
+  return kDefaultInterfaceBarBackgroundLeftImagePath;
 }
 
 std::string_view GetInterfaceBarBackgroundRightImagePath() {
-  if constexpr (!kIsAssetsPathCustomizable) {
-    return kDefaultInterfaceBarBackgroundRightImagePath;
-  }
-
-  static std::string interface_bar_background_image_path;
-
-  std::call_once(
-      GetOnceFlag(kMainEntryKey, kInterfaceBarBackgroundRightImagePathKey),
-      [=] () {
-        interface_bar_background_image_path = GetConfigReader()
-            .GetString(
-                kMainEntryKey,
-                kInterfaceBarBackgroundRightImagePathKey
-            );
-      }
-  );
-
-  return interface_bar_background_image_path;
+  return kDefaultInterfaceBarBackgroundRightImagePath;
 }
 
 bool IsScreenBorderFrameEnabled() {

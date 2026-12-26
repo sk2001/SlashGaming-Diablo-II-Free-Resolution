@@ -99,84 +99,10 @@ PatchAddressAndSize SetTileCullingBoundPatch_1_07::GetPatchAddressAndSize01() {
   size_t size;
 
   switch (running_game_version) {
-    case GameVersion::k1_07Beta: {
-      offset = 0x15EE0;
-      size = 0x15EE5 - 0x15EE0;
-      break;
-    }
-
-    case GameVersion::k1_07: {
-      offset = 0x165C0;
-      size = 0x165C5 - 0x165C0;
-      break;
-    }
-
-    case GameVersion::k1_08: {
-      offset = 0x15E70;
-      size = 0x15E75 - 0x15E70;
-      break;
-    }
-
-    case GameVersion::k1_09:
-    case GameVersion::k1_09B: {
-      offset = 0x16010;
-      size = 0x16015 - 0x16010;
-      break;
-    }
 
     case GameVersion::k1_09D: {
       offset = 0x16000;
       size = 0x16005 - 0x16000;
-      break;
-    }
-
-    case GameVersion::k1_10Beta: {
-      offset = 0x16CE0;
-      size = 0x16CE5 - 0x16CE0;
-      break;
-    }
-
-    case GameVersion::k1_10SBeta: {
-      offset = 0x16C80;
-      size = 0x16C85 - 0x16C80;
-      break;
-    }
-
-    case GameVersion::k1_10: {
-      offset = 0x17100;
-      size = 0x17105 - 0x17100;
-      break;
-    }
-
-    case GameVersion::kClassic1_14A: {
-      offset = 0x4C7F0;
-      size = 0x4C7F5 - 0x4C7F0;
-      break;
-    }
-
-    case GameVersion::kLod1_14A: {
-      offset = 0x4C8D0;
-      size = 0x4C8D5 - 0x4C8D0;
-      break;
-    }
-
-    case GameVersion::kClassic1_14B:
-    case GameVersion::kClassic1_14C: {
-      offset = 0x63910;
-      size = 0x63915 - 0x63910;
-      break;
-    }
-
-    case GameVersion::kLod1_14B:
-    case GameVersion::kLod1_14C: {
-      offset = 0x71D30;
-      size = 0x71D35 - 0x71D30;
-      break;
-    }
-
-    case GameVersion::kClassic1_14D: {
-      offset = 0x67850;
-      size = 0x67855 - 0x67850;
       break;
     }
 

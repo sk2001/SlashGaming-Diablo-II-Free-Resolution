@@ -46,6 +46,8 @@
 #include "patch_1_09d.hpp"
 
 #include <stddef.h>
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 extern "C" {
 
@@ -85,14 +87,8 @@ SetDisplayWidthAndHeightPatch_1_09D::GetPatchAddressAndSize01() {
       );
     }
 
-    case ::d2::GameVersion::k1_10: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2GFX,
-              0x4B50
-          ),
-          0x4B88 - 0x4B50
-      );
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }

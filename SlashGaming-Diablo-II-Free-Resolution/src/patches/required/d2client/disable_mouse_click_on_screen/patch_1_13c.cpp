@@ -46,6 +46,8 @@
 #include "patch_1_13c.hpp"
 
 #include <stddef.h>
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 namespace sgd2fr {
 namespace d2client {
@@ -94,15 +96,6 @@ DisableMouseClickOnScreenPatch_1_13C::GetPatchAddressAndSize01() {
   ::d2::GameVersion running_game_version = ::d2::game_version::GetRunning();
 
   switch (running_game_version) {
-    case ::d2::GameVersion::k1_12A: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x6AF10
-          ),
-          0x6AF1A - 0x6AF10
-      );
-    }
 
     case ::d2::GameVersion::k1_13C: {
       return PatchAddressAndSize(
@@ -124,16 +117,6 @@ DisableMouseClickOnScreenPatch_1_13C::GetPatchAddressAndSize01() {
       );
     }
 
-    case ::d2::GameVersion::kLod1_14C: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0xA3DA0
-          ),
-          0xA3DAA - 0xA3DA0
-      );
-    }
-
     case ::d2::GameVersion::kLod1_14D: {
       return PatchAddressAndSize(
           ::mapi::GameAddress::FromOffset(
@@ -142,6 +125,10 @@ DisableMouseClickOnScreenPatch_1_13C::GetPatchAddressAndSize01() {
           ),
           0xA76CA - 0xA76C0
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }
@@ -170,15 +157,6 @@ DisableMouseClickOnScreenPatch_1_13C::GetPatchAddressAndSize02() {
   ::d2::GameVersion running_game_version = ::d2::game_version::GetRunning();
 
   switch (running_game_version) {
-    case ::d2::GameVersion::k1_12A: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0xA7040
-          ),
-          0xA704A - 0xA7040
-      );
-    }
 
     case ::d2::GameVersion::k1_13C: {
       return PatchAddressAndSize(
@@ -200,16 +178,6 @@ DisableMouseClickOnScreenPatch_1_13C::GetPatchAddressAndSize02() {
       );
     }
 
-    case ::d2::GameVersion::kLod1_14C: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x82FE0
-          ),
-          0x82FEA - 0x82FE0
-      );
-    }
-
     case ::d2::GameVersion::kLod1_14D: {
       return PatchAddressAndSize(
           ::mapi::GameAddress::FromOffset(
@@ -218,6 +186,10 @@ DisableMouseClickOnScreenPatch_1_13C::GetPatchAddressAndSize02() {
           ),
           0x86E6D - 0x86E63
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }

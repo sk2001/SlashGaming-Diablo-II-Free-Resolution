@@ -46,6 +46,8 @@
 #include "patch_1_13c.hpp"
 
 #include <stddef.h>
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 extern "C" {
 
@@ -84,15 +86,6 @@ SetResolutionFromOptionsMenuPatch_1_13C::GetPatchAddressAndSize01() {
   ::d2::GameVersion running_game_version = ::d2::game_version::GetRunning();
 
   switch (running_game_version) {
-    case ::d2::GameVersion::k1_12A: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x54DA0
-          ),
-          0x54DAA - 0x54DA0
-      );
-    }
 
     case ::d2::GameVersion::k1_13C: {
       return PatchAddressAndSize(
@@ -114,16 +107,6 @@ SetResolutionFromOptionsMenuPatch_1_13C::GetPatchAddressAndSize01() {
       );
     }
 
-    case ::d2::GameVersion::kLod1_14C: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x79411
-          ),
-          0x7941B - 0x79411
-      );
-    }
-
     case ::d2::GameVersion::kLod1_14D: {
       return PatchAddressAndSize(
           ::mapi::GameAddress::FromOffset(
@@ -132,6 +115,10 @@ SetResolutionFromOptionsMenuPatch_1_13C::GetPatchAddressAndSize01() {
           ),
           0x7D62B - 0x7D621
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }

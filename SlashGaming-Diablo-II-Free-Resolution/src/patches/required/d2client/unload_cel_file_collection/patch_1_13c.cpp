@@ -46,6 +46,8 @@
 #include "patch_1_13c.hpp"
 
 #include <stddef.h>
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 extern "C" {
 
@@ -89,16 +91,6 @@ UnloadCelFileCollectionPatch_1_13C::GetPatchAddressAndSize01() {
   ::d2::GameVersion running_game_version = ::d2::game_version::GetRunning();
 
   switch (running_game_version) {
-    case ::d2::GameVersion::k1_12A: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x8159B
-          ),
-          5
-      );
-    }
-
 
     case ::d2::GameVersion::k1_13C: {
       return PatchAddressAndSize(
@@ -118,6 +110,10 @@ UnloadCelFileCollectionPatch_1_13C::GetPatchAddressAndSize01() {
           ),
           5
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }

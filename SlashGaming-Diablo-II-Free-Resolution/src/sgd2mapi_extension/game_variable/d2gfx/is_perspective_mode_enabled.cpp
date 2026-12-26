@@ -66,68 +66,9 @@ static intptr_t GetGameAddress() {
   ptrdiff_t offset;
   GameVersion running_game_version = GetRunning();
   switch (running_game_version) {
-    case GameVersion::k1_00:
-    case GameVersion::k1_02:
-    case GameVersion::k1_03: {
-      offset = 0x19EA8;
-      break;
-    }
 
-    case GameVersion::k1_04B_C:
-    case GameVersion::k1_05:
-    case GameVersion::k1_05B:
-    case GameVersion::k1_06: {
-      offset = 0xE180;
-      break;
-    }
-
-    case GameVersion::k1_06B: {
-      offset = 0xE190;
-      break;
-    }
-
-    case GameVersion::k1_07Beta: {
-      offset = 0xD180;
-      break;
-    }
-
-    case GameVersion::k1_07:
-    case GameVersion::k1_08:
-    case GameVersion::k1_09:
-    case GameVersion::k1_09B: {
-      offset = 0xE190;
-      break;
-    }
-
-    case GameVersion::k1_09D:
-    case GameVersion::k1_10Beta:
-    case GameVersion::k1_10SBeta: {
+    case ::d2::GameVersion::k1_09D: {
       offset = 0xE188;
-      break;
-    }
-
-    case GameVersion::k1_10: {
-      offset = 0xE198;
-      break;
-    }
-
-    case GameVersion::k1_11: {
-      offset = 0x10C94;
-      break;
-    }
-
-    case GameVersion::k1_11B: {
-      offset = 0x10C30;
-      break;
-    }
-
-    case GameVersion::k1_12A: {
-      offset = 0x10C8C;
-      break;
-    }
-
-    case GameVersion::k1_13ABeta: {
-      offset = 0x10CA8;
       break;
     }
 
@@ -138,37 +79,6 @@ static intptr_t GetGameAddress() {
 
     case GameVersion::k1_13D: {
       offset = 0x10BE4;
-      break;
-    }
-
-    case GameVersion::kClassic1_14A:
-    case GameVersion::kLod1_14A: {
-      offset = 0x307598;
-      break;
-    }
-
-    case GameVersion::kClassic1_14B: {
-      offset = 0x328334;
-      break;
-    }
-
-    case GameVersion::kLod1_14B: {
-      offset = 0x32C098;
-      break;
-    }
-
-    case GameVersion::kClassic1_14C: {
-      offset = 0x327334;
-      break;
-    }
-
-    case GameVersion::kLod1_14C: {
-      offset = 0x32B098;
-      break;
-    }
-
-    case GameVersion::kClassic1_14D: {
-      offset = 0x329B44;
       break;
     }
 

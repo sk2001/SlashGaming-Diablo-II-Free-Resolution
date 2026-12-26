@@ -46,6 +46,8 @@
 #include "patch_1_13c.hpp"
 
 #include <stddef.h>
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 extern "C" {
 
@@ -113,6 +115,10 @@ ResizeWindowOnMaximizePatch_1_13C::GetPatchAddressAndSize01() {
           0xD869 - 0xD858
       );
     }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
+    }
   }
 }
 
@@ -139,6 +145,10 @@ ResizeWindowOnMaximizePatch_1_13C::GetPatchAddressAndSize02() {
           ),
           0xD879 - 0xD876
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }

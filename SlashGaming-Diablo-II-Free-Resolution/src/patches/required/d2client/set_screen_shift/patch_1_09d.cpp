@@ -46,6 +46,8 @@
 #include "patch_1_09d.hpp"
 
 #include <stddef.h>
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 extern "C" {
 
@@ -94,26 +96,6 @@ SetScreenShiftPatch_1_09D::GetPatchAddressAndSize01() {
       );
     }
 
-    case ::d2::GameVersion::k1_10: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x81B8F
-          ),
-          0x81BB6 - 0x81B8F
-      );
-    }
-
-    case ::d2::GameVersion::k1_12A: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x90166
-          ),
-          0x9018D - 0x90166
-      );
-    }
-
     case ::d2::GameVersion::k1_13C: {
       return PatchAddressAndSize(
           ::mapi::GameAddress::FromOffset(
@@ -134,16 +116,6 @@ SetScreenShiftPatch_1_09D::GetPatchAddressAndSize01() {
       );
     }
 
-    case ::d2::GameVersion::kLod1_14C: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x5259B
-          ),
-          0x525C2 - 0x5259B
-      );
-    }
-
     case ::d2::GameVersion::kLod1_14D: {
       return PatchAddressAndSize(
           ::mapi::GameAddress::FromOffset(
@@ -152,6 +124,10 @@ SetScreenShiftPatch_1_09D::GetPatchAddressAndSize01() {
           ),
           0x56F24 - 0x56EFD
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }

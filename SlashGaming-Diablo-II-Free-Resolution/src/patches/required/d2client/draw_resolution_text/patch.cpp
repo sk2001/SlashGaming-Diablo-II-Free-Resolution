@@ -51,6 +51,8 @@
 #include "patch_1_09d.hpp"
 #include "patch_1_13c.hpp"
 #include "patch_lod_1_14d.hpp"
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 namespace sgd2fr {
 namespace d2client {
@@ -83,6 +85,10 @@ DrawResolutionTextPatch::InitPatch() {
 
     case ::d2::GameVersion::kLod1_14D: {
       return new DrawResolutionTextPatch_Lod1_14D();
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }

@@ -46,6 +46,8 @@
 #include "patch_1_13c.hpp"
 
 #include <stddef.h>
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 extern "C" {
 
@@ -199,15 +201,6 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize01() {
   ::d2::GameVersion running_game_version = ::d2::game_version::GetRunning();
 
   switch (running_game_version) {
-    case ::d2::GameVersion::k1_12A: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x3BFC7
-          ),
-          0x3BFCC - 0x3BFC7
-      );
-    }
 
     case ::d2::GameVersion::k1_13C: {
       return PatchAddressAndSize(
@@ -229,16 +222,6 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize01() {
       );
     }
 
-    case ::d2::GameVersion::kLod1_14C: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0xA352F
-          ),
-          0xA3534 - 0xA352F
-      );
-    }
-
     case ::d2::GameVersion::kLod1_14D: {
       return PatchAddressAndSize(
           ::mapi::GameAddress::FromOffset(
@@ -247,6 +230,10 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize01() {
           ),
           0xA6E76 - 0xA6E71
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }
@@ -267,15 +254,6 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize02() {
   ::d2::GameVersion running_game_version = ::d2::game_version::GetRunning();
 
   switch (running_game_version) {
-    case ::d2::GameVersion::k1_12A: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x3C065
-          ),
-          0x3C06A - 0x3C065
-      );
-    }
 
     case ::d2::GameVersion::k1_13C: {
       return PatchAddressAndSize(
@@ -297,16 +275,6 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize02() {
       );
     }
 
-    case ::d2::GameVersion::kLod1_14C: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0xA35BA
-          ),
-          0xA35BF - 0xA35BA
-      );
-    }
-
     case ::d2::GameVersion::kLod1_14D: {
       return PatchAddressAndSize(
           ::mapi::GameAddress::FromOffset(
@@ -315,6 +283,10 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize02() {
           ),
           0xA6EFB - 0xA6EF6
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }
@@ -335,15 +307,6 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize03() {
   ::d2::GameVersion running_game_version = ::d2::game_version::GetRunning();
 
   switch (running_game_version) {
-    case ::d2::GameVersion::k1_12A: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x3C0DC
-          ),
-          0x3C0E1 - 0x3C0DC
-      );
-    }
 
     case ::d2::GameVersion::k1_13C: {
       return PatchAddressAndSize(
@@ -365,16 +328,6 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize03() {
       );
     }
 
-    case ::d2::GameVersion::kLod1_14C: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0xA3632
-          ),
-          0xA3637 - 0xA3632
-      );
-    }
-
     case ::d2::GameVersion::kLod1_14D: {
       return PatchAddressAndSize(
           ::mapi::GameAddress::FromOffset(
@@ -383,6 +336,10 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize03() {
           ),
           0xA6F77 - 0xA6F72
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }
@@ -403,15 +360,6 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize04() {
   ::d2::GameVersion running_game_version = ::d2::game_version::GetRunning();
 
   switch (running_game_version) {
-    case ::d2::GameVersion::k1_12A: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x3C140
-          ),
-          0x3C145 - 0x3C140
-      );
-    }
 
     case ::d2::GameVersion::k1_13C: {
       return PatchAddressAndSize(
@@ -433,16 +381,6 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize04() {
       );
     }
 
-    case ::d2::GameVersion::kLod1_14C: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0xA369A
-          ),
-          0xA369F - 0xA369A
-      );
-    }
-
     case ::d2::GameVersion::kLod1_14D: {
       return PatchAddressAndSize(
           ::mapi::GameAddress::FromOffset(
@@ -451,6 +389,10 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize04() {
           ),
           0xA6FDB - 0xA6FD6
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }
@@ -472,15 +414,6 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize05() {
   ::d2::GameVersion running_game_version = ::d2::game_version::GetRunning();
 
   switch (running_game_version) {
-    case ::d2::GameVersion::k1_12A: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x3BED0
-          ),
-          0x3BF05 - 0x3BED0
-      );
-    }
 
     case ::d2::GameVersion::k1_13C: {
       return PatchAddressAndSize(
@@ -502,16 +435,6 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize05() {
       );
     }
 
-    case ::d2::GameVersion::kLod1_14C: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0xA2D60
-          ),
-          0xA2DA9 - 0xA2D60
-      );
-    }
-
     case ::d2::GameVersion::kLod1_14D: {
       return PatchAddressAndSize(
           ::mapi::GameAddress::FromOffset(
@@ -520,6 +443,10 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize05() {
           ),
           0xA66D9 - 0xA6690
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }
@@ -541,15 +468,6 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize06() {
   ::d2::GameVersion running_game_version = ::d2::game_version::GetRunning();
 
   switch (running_game_version) {
-    case ::d2::GameVersion::k1_12A: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x3C59F
-          ),
-          0x3C5A4 - 0x3C59F
-      );
-    }
 
     case ::d2::GameVersion::k1_13C: {
       return PatchAddressAndSize(
@@ -571,16 +489,6 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize06() {
       );
     }
 
-    case ::d2::GameVersion::kLod1_14C: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0xA2E5F
-          ),
-          0xA2E64 - 0xA2E5F
-      );
-    }
-
     case ::d2::GameVersion::kLod1_14D: {
       return PatchAddressAndSize(
           ::mapi::GameAddress::FromOffset(
@@ -589,6 +497,10 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize06() {
           ),
           0xA67A8 - 0xA67A3
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }
@@ -610,15 +522,6 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize07() {
   ::d2::GameVersion running_game_version = ::d2::game_version::GetRunning();
 
   switch (running_game_version) {
-    case ::d2::GameVersion::k1_12A: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x3C5BD
-          ),
-          0x3C5C2 - 0x3C5BD
-      );
-    }
 
     case ::d2::GameVersion::k1_13C: {
       return PatchAddressAndSize(
@@ -640,16 +543,6 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize07() {
       );
     }
 
-    case ::d2::GameVersion::kLod1_14C: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0xA2E7D
-          ),
-          0xA2E82 - 0xA2E7D
-      );
-    }
-
     case ::d2::GameVersion::kLod1_14D: {
       return PatchAddressAndSize(
           ::mapi::GameAddress::FromOffset(
@@ -658,6 +551,10 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize07() {
           ),
           0xA67C6 - 0xA67C1
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }
@@ -679,15 +576,6 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize08() {
   ::d2::GameVersion running_game_version = ::d2::game_version::GetRunning();
 
   switch (running_game_version) {
-    case ::d2::GameVersion::k1_12A: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x3C780
-          ),
-          0x3C785 - 0x3C780
-      );
-    }
 
     case ::d2::GameVersion::k1_13C: {
       return PatchAddressAndSize(
@@ -709,16 +597,6 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize08() {
       );
     }
 
-    case ::d2::GameVersion::kLod1_14C: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0xA2FDF
-          ),
-          0xA2FE4 - 0xA2FDF
-      );
-    }
-
     case ::d2::GameVersion::kLod1_14D: {
       return PatchAddressAndSize(
           ::mapi::GameAddress::FromOffset(
@@ -727,6 +605,10 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize08() {
           ),
           0xA6936 - 0xA6931
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }
@@ -748,15 +630,6 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize09() {
   ::d2::GameVersion running_game_version = ::d2::game_version::GetRunning();
 
   switch (running_game_version) {
-    case ::d2::GameVersion::k1_12A: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x3C79E
-          ),
-          0x3C7A3 - 0x3C79E
-      );
-    }
 
     case ::d2::GameVersion::k1_13C: {
       return PatchAddressAndSize(
@@ -778,16 +651,6 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize09() {
       );
     }
 
-    case ::d2::GameVersion::kLod1_14C: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0xA3000
-          ),
-          0xA3005 - 0xA3000
-      );
-    }
-
     case ::d2::GameVersion::kLod1_14D: {
       return PatchAddressAndSize(
           ::mapi::GameAddress::FromOffset(
@@ -796,6 +659,10 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize09() {
           ),
           0xA6956 - 0xA6951
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }
@@ -818,15 +685,6 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize10() {
   ::d2::GameVersion running_game_version = ::d2::game_version::GetRunning();
 
   switch (running_game_version) {
-    case ::d2::GameVersion::k1_12A: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x3C1F3
-          ),
-          0x3C1F8 - 0x3C1F3
-      );
-    }
 
     case ::d2::GameVersion::k1_13C: {
       return PatchAddressAndSize(
@@ -848,16 +706,6 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize10() {
       );
     }
 
-    case ::d2::GameVersion::kLod1_14C: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0xA3463
-          ),
-          0xA3468 - 0xA3463
-      );
-    }
-
     case ::d2::GameVersion::kLod1_14D: {
       return PatchAddressAndSize(
           ::mapi::GameAddress::FromOffset(
@@ -866,6 +714,10 @@ Enable800NewSkillButtonPatch_1_13C::GetPatchAddressAndSize10() {
           ),
           0xA6DAB - 0xA6DA6
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }

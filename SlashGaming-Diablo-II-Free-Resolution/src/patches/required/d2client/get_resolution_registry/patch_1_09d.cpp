@@ -46,6 +46,8 @@
 #include "patch_1_09d.hpp"
 
 #include <stddef.h>
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 extern "C" {
 
@@ -106,14 +108,8 @@ GetResolutionRegistryPatch_1_09D::GetPatchAddressAndSize01() {
       );
     }
 
-    case ::d2::GameVersion::k1_10: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x67547
-          ),
-          0x6755E - 0x67547
-      );
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }
@@ -133,14 +129,8 @@ GetResolutionRegistryPatch_1_09D::GetPatchAddressAndSize02() {
       );
     }
 
-    case ::d2::GameVersion::k1_10: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x6755F
-          ),
-          0x67566 - 0x6755F
-      );
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }
@@ -161,17 +151,7 @@ GetResolutionRegistryPatch_1_09D::GetPatchAddressAndSize03() {
     }
   }
 
-  switch (running_game_version) {
-    case ::d2::GameVersion::k1_10: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x69C95
-          ),
-          0x69CB5 - 0x69C95
-      );
-    }
-  }
+  ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
 }
 
 } // namespace d2client

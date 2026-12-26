@@ -51,6 +51,8 @@
 #include "patch_1_09d.hpp"
 #include "patch_1_13c.hpp"
 #include "patch_lod_1_14c.hpp"
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 namespace sgd2fr {
 namespace d2client {
@@ -82,6 +84,10 @@ GetResolutionRegistryPatch::InitPatch() {
 
     case ::d2::GameVersion::kLod1_14D: {
       return new GetResolutionRegistryPatch_Lod1_14C();
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }

@@ -46,6 +46,8 @@
 #include "patch_lod_1_14d.hpp"
 
 #include <stddef.h>
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 extern "C" {
 
@@ -103,6 +105,10 @@ ResizeWindowOnMaximizePatch_Lod1_14D::GetPatchAddressAndSize01() {
           0xF9E47 - 0xF9E35
       );
     }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
+    }
   }
 }
 
@@ -119,6 +125,10 @@ ResizeWindowOnMaximizePatch_Lod1_14D::GetPatchAddressAndSize02() {
           ),
           0xF9E54 - 0xF9E51
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }

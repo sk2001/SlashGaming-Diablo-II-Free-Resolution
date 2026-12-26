@@ -56,6 +56,8 @@
 #include "../../../../helper/abstract_version_patch.hpp"
 #include "patch_1_07.hpp"
 #include "patch_1_11.hpp"
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 namespace sgd2fr {
 namespace d2client {
@@ -89,6 +91,10 @@ AbstractVersionPatch* SetTileCullingBoundPatch::InitPatch() {
     case GameVersion::k1_13C:
     case GameVersion::k1_13D: {
       return new SetTileCullingBoundPatch_1_11();
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }

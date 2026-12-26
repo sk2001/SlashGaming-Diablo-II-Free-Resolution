@@ -52,18 +52,6 @@
  */
 
 /**
- * If true, enables a nag warning message about evaluation software,
- * and closes the game if the trial period has expired.
- */
-constexpr bool kIsEvaluationSoftware = false;
-
-/**
- * If true, allow the user to configure the asset paths. Useful for
- * debugging purposes or for customization-centric users.
- */
-constexpr bool kIsAssetsPathCustomizable = false;
-
-/**
  * If true, a custom MPQ will be used to store the additional assets
  * required. Set to false if running a mod where it will be stored in
  * Patch_D2.mpq instead.

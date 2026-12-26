@@ -98,29 +98,6 @@ PatchAddressAndSize SetTileCullingBoundPatch_1_11::GetPatchAddressAndSize01() {
   size_t size;
 
   switch (running_game_version) {
-    case GameVersion::k1_11: {
-      offset = 0x5B560;
-      size = 0x5B565 - 0x5B560;
-      break;
-    }
-
-    case GameVersion::k1_11B: {
-      offset = 0x927A0;
-      size = 0x927A5 - 0x927A0;
-      break;
-    }
-
-    case GameVersion::k1_12A: {
-      offset = 0xBA990;
-      size = 0xBA995 - 0xBA990;
-      break;
-    }
-
-    case GameVersion::k1_13ABeta: {
-      offset = 0x3F490;
-      size = 0x3F495 - 0x3F490;
-      break;
-    }
 
     case GameVersion::k1_13C: {
       offset = 0x8A4D0;
@@ -129,12 +106,6 @@ PatchAddressAndSize SetTileCullingBoundPatch_1_11::GetPatchAddressAndSize01() {
     }
 
     case GameVersion::k1_13D: {
-      offset = 0xB5330;
-      size = 0xB5335 - 0xB5330;
-      break;
-    }
-
-    case GameVersion::kLod1_14A: {
       offset = 0xB5330;
       size = 0xB5335 - 0xB5330;
       break;

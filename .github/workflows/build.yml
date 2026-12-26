@@ -1,0 +1,32 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: ilammy/setup-nasm@v1
+
+      - name: Configure
+        run: cmake -S . -B build -A Win32 -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+
+      - name: Build
+        run: cmake --build build --config Release --target SGD2FreeRes --parallel
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SGD2FreeRes
+          path: build/Release/SGD2FreeRes.dll
+          if-no-files-found: error
