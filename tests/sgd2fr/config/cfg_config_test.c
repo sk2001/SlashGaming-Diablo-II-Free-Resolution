@@ -325,6 +325,44 @@ static void Write_Utf8_WritesFile(CuTest* tc) {
  * External
  */
 
+static void Write_OverLongerFile_TruncatesFile(CuTest* tc) {
+  static const wchar_t kPath[] = L"../data/output_truncate.cfg";
+  struct CfgConfig default_config;
+  int write_succeeded;
+  struct CfgConfig read_back_config;
+  struct CfgConfig* result;
+  FILE* file;
+  size_t i;
+  int last_char;
+
+  file = _wfopen(kPath, L"w");
+  CuAssertPtrNotNull(tc, file);
+  for (i = 0; i < 4096; ++i) {
+    fputc('#', file);
+  }
+  fclose(file);
+
+  CfgConfig_InitDefault(&default_config);
+
+  write_succeeded = CfgConfig_Write(&default_config, kPath);
+  CuAssertTrue(tc, write_succeeded);
+
+  file = _wfopen(kPath, L"rb");
+  CuAssertPtrNotNull(tc, file);
+  fseek(file, -1, SEEK_END);
+  last_char = fgetc(file);
+  fclose(file);
+  CuAssertIntEquals(tc, '}', last_char);
+
+  result = CfgConfig_Read(&read_back_config, kPath);
+  CuAssertPtrNotNull(tc, result);
+  CuAssertTrue(tc, CfgConfig_Equals(&read_back_config, &default_config));
+
+  CfgConfig_Deinit(&read_back_config);
+  CfgConfig_Deinit(&default_config);
+}
+
+
 CuSuite* CfgConfig_GetTestSuite(void) {
   CuSuite* suite;
 
@@ -344,6 +382,7 @@ CuSuite* CfgConfig_GetTestSuite(void) {
   SUITE_ADD_TEST(suite, Write_Modified_WritesFile);
   SUITE_ADD_TEST(suite, Write_V2ToV3_WritesFile);
   SUITE_ADD_TEST(suite, Write_Utf8_WritesFile);
+  SUITE_ADD_TEST(suite, Write_OverLongerFile_TruncatesFile);
 
   return suite;
 }

@@ -590,7 +590,7 @@ static void FromString_BuildAboveIntMax_ReturnsNull(CuTest* tc) {
 
 static void ToString_Valid_ReturnsString(CuTest* tc) {
   struct SemanticVersion kVersion = { 1, 2, 3, 4 };
-  char buffer[SemanticVersion_kMaxLength];
+  char buffer[SemanticVersion_kMaxLength + 1];
   size_t length;
 
   SemanticVersion_ToString(&kVersion, buffer, &length);
@@ -600,7 +600,7 @@ static void ToString_Valid_ReturnsString(CuTest* tc) {
 
 static void ToString_AllIntMax_ReturnsString(CuTest* tc) {
   struct SemanticVersion kVersion = { INT_MAX, INT_MAX, INT_MAX, INT_MAX };
-  char buffer[SemanticVersion_kMaxLength];
+  char buffer[SemanticVersion_kMaxLength + 1];
   size_t length;
 
   SemanticVersion_ToString(&kVersion, buffer, &length);
@@ -610,7 +610,7 @@ static void ToString_AllIntMax_ReturnsString(CuTest* tc) {
 
 static void ToWString_Valid_ReturnsString(CuTest* tc) {
   struct SemanticVersion kVersion = { 1, 2, 3, 4 };
-  wchar_t buffer[SemanticVersion_kMaxLength];
+  wchar_t buffer[SemanticVersion_kMaxLength + 1];
   size_t length;
 
   SemanticVersion_ToWString(&kVersion, buffer, &length);
@@ -620,7 +620,7 @@ static void ToWString_Valid_ReturnsString(CuTest* tc) {
 
 static void ToWString_AllIntMax_ReturnsString(CuTest* tc) {
   struct SemanticVersion kVersion = { INT_MAX, INT_MAX, INT_MAX, INT_MAX };
-  wchar_t buffer[SemanticVersion_kMaxLength];
+  wchar_t buffer[SemanticVersion_kMaxLength + 1];
   size_t length;
 
   SemanticVersion_ToWString(&kVersion, buffer, &length);

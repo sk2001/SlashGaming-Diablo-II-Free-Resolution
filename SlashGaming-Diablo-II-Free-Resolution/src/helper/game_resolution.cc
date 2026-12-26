@@ -412,6 +412,14 @@ const std::vector<Resolution>& GetNonCrashingIngameResolutions() {
           non_crashing_ingame_resolutions = selected_ingame_resolutions;
         }
 
+        // Callers require at least one resolution.
+        if (non_crashing_ingame_resolutions.empty()) {
+          non_crashing_ingame_resolutions = {
+              kResolution640x480,
+              kResolution800x600
+          };
+        }
+
         selected_game_type = ::d2::d2client::GetGameType();
         gateway_ipv4_address = ::d2::bnclient::GetGatewayIpV4Address();
       }

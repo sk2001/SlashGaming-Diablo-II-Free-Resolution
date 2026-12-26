@@ -84,6 +84,7 @@ struct Resolution* Resolution_FromString(
   if (!IsNumberStart(str[0])) {
     return NULL;
   }
+  errno = 0;
   temp_resolution.width = (int)strtol(str, &delimiter, 10);
   if (errno == ERANGE) {
     return NULL;
@@ -98,6 +99,7 @@ struct Resolution* Resolution_FromString(
   if (!IsNumberStart(delimiter[1])) {
     return NULL;
   }
+  errno = 0;
   temp_resolution.height = (int)strtol(&delimiter[1], &null_terminator, 10);
   if (errno == ERANGE) {
     return NULL;
@@ -127,6 +129,7 @@ struct Resolution* Resolution_FromWString(
   if (!IsNumberStartW(str[0])) {
     return NULL;
   }
+  errno = 0;
   temp_resolution.width = (int)wcstol(str, &delimiter, 10);
   if (errno == ERANGE) {
     return NULL;
@@ -141,6 +144,7 @@ struct Resolution* Resolution_FromWString(
   if (!IsNumberStartW(delimiter[1])) {
     return NULL;
   }
+  errno = 0;
   temp_resolution.height = (int)wcstol(&delimiter[1], &null_terminator, 10);
   if (errno == ERANGE) {
     return NULL;
