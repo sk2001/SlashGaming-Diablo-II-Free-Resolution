@@ -46,6 +46,8 @@
 #include "patch_1_09d.hpp"
 
 #include <stddef.h>
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 namespace sgd2fr {
 namespace d2client {
@@ -95,14 +97,8 @@ DisableMouseClickOnScreenPatch_1_09D::GetPatchAddressAndSize01() {
       );
     }
 
-    case ::d2::GameVersion::k1_10: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x313FC
-          ),
-          0x31406 - 0x313FC
-      );
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }
@@ -123,17 +119,7 @@ DisableMouseClickOnScreenPatch_1_09D::GetPatchAddressAndSize02() {
     }
   }
 
-  switch (running_game_version) {
-    case ::d2::GameVersion::k1_10: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x31640
-          ),
-          0x3164A - 0x31640
-      );
-    }
-  }
+  ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
 }
 
 PatchAddressAndSize
@@ -152,17 +138,7 @@ DisableMouseClickOnScreenPatch_1_09D::GetPatchAddressAndSize03() {
     }
   }
 
-  switch (running_game_version) {
-    case ::d2::GameVersion::k1_10: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x47332
-          ),
-          0x47340 - 0x47332
-      );
-    }
-  }
+  ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
 }
 
 } // namespace d2client

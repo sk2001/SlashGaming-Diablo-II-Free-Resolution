@@ -48,6 +48,8 @@
 #include <stddef.h>
 
 #include <mdc/std/stdint.h>
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 extern "C" {
 
@@ -102,6 +104,10 @@ IsNeedResizeWindowPatch_1_13C::GetPatchAddressAndSize01() {
           0x8409 - 0x83CE
       );
     }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
+    }
   }
 }
 
@@ -118,6 +124,10 @@ IsNeedResizeWindowPatch_1_13C::GetPatchAddressAndSize02() {
           ),
           sizeof(kJeOpcodes)
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }

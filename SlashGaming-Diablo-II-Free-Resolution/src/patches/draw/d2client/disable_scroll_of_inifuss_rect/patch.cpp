@@ -49,6 +49,8 @@
 
 #include <sgd2mapi.hpp>
 #include "patch_1_07.hpp"
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 namespace sgd2fr {
 namespace d2client {
@@ -74,6 +76,10 @@ AbstractVersionPatch* DisableScrollOfInifussRectPatch::InitPatch() {
     case ::d2::GameVersion::k1_13D:
     case ::d2::GameVersion::kLod1_14D: {
       return new DisableScrollOfInifussRectPatch_1_07();
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }

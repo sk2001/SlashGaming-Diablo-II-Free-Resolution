@@ -46,6 +46,8 @@
 #include "patch_lod_1_14d.hpp"
 
 #include <stddef.h>
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 extern "C" {
 
@@ -93,6 +95,10 @@ DrawInterfaceBarBackgroundPatch_Lod1_14D::GetPatchAddressAndSize01() {
           ),
           0x983DE - 0x983D9
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }

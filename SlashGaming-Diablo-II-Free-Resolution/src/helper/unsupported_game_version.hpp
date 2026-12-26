@@ -43,47 +43,29 @@
  *  work.
  */
 
-#include "evaluation.h"
+#ifndef SGD2FR_HELPER_UNSUPPORTED_GAME_VERSION_HPP_
+#define SGD2FR_HELPER_UNSUPPORTED_GAME_VERSION_HPP_
 
-#include <stddef.h>
-#include <stdlib.h>
-#include <time.h>
-#include <windows.h>
+#include <cstdlib>
 
-#define EVALUATORS L""
+#include <mdc/error/exit_on_error.hpp>
+#include <sgd2mapi.hpp>
 
-void ShowEvaluationMessage(void) {
-  MessageBoxW(
-      NULL,
-      L"This version of SGD2FreeRes is evaluation software. It is "
-          L"normally licensed under the AGPLv3, but the copyright "
-          L"holder(s) have permitted temporary internal proprietary "
-          L"use by " EVALUATORS L".",
-      L"Notice",
-      MB_OK
+namespace sgd2fr {
+
+// Stops the game when a patch has no data for the running game version.
+[[noreturn]] inline void ExitOnUnsupportedGameVersion(
+    const wchar_t* file,
+    int line
+) {
+  ::mdc::error::ExitOnConstantMappingError(
+      file,
+      line,
+      static_cast<int>(::d2::game_version::GetRunning())
   );
+  ::std::abort();
 }
 
-void EnforceTimeLimit(void) {
-  time_t current_time;
-  struct tm dead_tm = { 0 };
-  time_t dead_time;
+} // namespace sgd2fr
 
-  dead_tm.tm_year = 2021 - 1900;
-  dead_tm.tm_mon = 4;
-  dead_tm.tm_mday = 1;
-
-  dead_time = mktime(&dead_tm);
-  current_time = time(NULL);
-
-  if (difftime(dead_time, current_time) < 0) {
-    MessageBoxW(
-        NULL,
-        L"SGD2FreeRes's evaluation software trial has expired.",
-        L"Error",
-        MB_OK
-    );
-
-    exit(EXIT_FAILURE);
-  }
-}
+#endif // SGD2FR_HELPER_UNSUPPORTED_GAME_VERSION_HPP_

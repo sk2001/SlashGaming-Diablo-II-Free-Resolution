@@ -46,6 +46,8 @@
 #include "patch_1_13c.hpp"
 
 #include <stddef.h>
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 extern "C" {
 
@@ -106,16 +108,6 @@ Enable800InterfaceBarPatch_1_13C::GetPatchAddressAndSize01() {
       );
     }
 
-    case ::d2::GameVersion::kLod1_14C: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x94876
-          ),
-          0x9487B - 0x94876
-      );
-    }
-
     case ::d2::GameVersion::kLod1_14D: {
       return PatchAddressAndSize(
           ::mapi::GameAddress::FromOffset(
@@ -124,6 +116,10 @@ Enable800InterfaceBarPatch_1_13C::GetPatchAddressAndSize01() {
           ),
           0x983ED - 0x983E8
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }

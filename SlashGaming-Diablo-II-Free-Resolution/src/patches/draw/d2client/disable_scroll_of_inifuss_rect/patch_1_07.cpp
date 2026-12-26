@@ -46,6 +46,8 @@
 #include "patch_1_07.hpp"
 
 #include <stddef.h>
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 namespace sgd2fr {
 namespace d2client {
@@ -76,89 +78,12 @@ DisableScrollOfInifussRectPatch_1_07::GetPatchAddressAndSize01() {
   ::d2::GameVersion running_game_version = ::d2::game_version::GetRunning();
 
   switch (running_game_version) {
-    case ::d2::GameVersion::k1_07Beta: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client, 0x87D9C),
-              0x87DC9 - 0x87D9C);
-    }
-
-    case ::d2::GameVersion::k1_07: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client, 0x889EC),
-              0x88A19 - 0x889EC);
-    }
-
-    case ::d2::GameVersion::k1_08: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client, 0x83B2C),
-              0x83B59 - 0x83B2C);
-    }
-
-    case ::d2::GameVersion::k1_09:
-    case ::d2::GameVersion::k1_09B: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client, 0x8407C),
-              0x840A9 - 0x8407C);
-    }
 
     case ::d2::GameVersion::k1_09D: {
       return PatchAddressAndSize(
           ::mapi::GameAddress::FromOffset(
               ::d2::DefaultLibrary::kD2Client, 0x8330C),
               0x83339 - 0x8330C);
-    }
-
-    case ::d2::GameVersion::k1_10Beta: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client, 0x7B73C),
-              0x7B769 - 0x7B73C);
-    }
-
-    case ::d2::GameVersion::k1_10SBeta: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client, 0x7BA4C),
-              0x7BA79 - 0x7BA4C);
-    }
-
-    case ::d2::GameVersion::k1_10: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client, 0x7E9EC),
-              0x7EA19 - 0x7E9EC);
-    }
-
-    case ::d2::GameVersion::k1_11: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client, 0x9333D),
-              0x9336A - 0x9333D);
-    }
-
-    case ::d2::GameVersion::k1_11B: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client, 0x1597D),
-              0x159AA - 0x1597D);
-    }
-
-    case ::d2::GameVersion::k1_12A: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client, 0x70FBD),
-              0x70FEA - 0x70FBD);
-    }
-
-    case ::d2::GameVersion::k1_13ABeta: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client, 0x56D4D),
-              0x56D7A - 0x56D4D);
     }
 
     case ::d2::GameVersion::k1_13C: {
@@ -175,48 +100,15 @@ DisableScrollOfInifussRectPatch_1_07::GetPatchAddressAndSize01() {
               0x7519A - 0x7516D);
     }
 
-    case ::d2::GameVersion::kClassic1_14A: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client, 0xA6E5D),
-              0xA6E8A - 0xA6E5D);
-    }
-
-    case ::d2::GameVersion::kLod1_14A: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client, 0xA6F3D),
-              0xA6F6A - 0xA6F3D);
-    }
-
-    case ::d2::GameVersion::kClassic1_14B:
-    case ::d2::GameVersion::kClassic1_14C: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client, 0x8DDFD),
-              0x8DE2A - 0x8DDFD);
-    }
-
-    case ::d2::GameVersion::kLod1_14B:
-    case ::d2::GameVersion::kLod1_14C: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client, 0x9C20D),
-              0x9C23A - 0x9C20D);
-    }
-
-    case ::d2::GameVersion::kClassic1_14D: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client, 0x91280),
-              0x912AD - 0x91280);
-    }
-
     case ::d2::GameVersion::kLod1_14D: {
       return PatchAddressAndSize(
           ::mapi::GameAddress::FromOffset(
               ::d2::DefaultLibrary::kD2Client, 0x9FA20),
               0x9FA4D - 0x9FA20);
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }

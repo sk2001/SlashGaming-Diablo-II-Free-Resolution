@@ -48,6 +48,8 @@
 #include <stddef.h>
 
 #include <mdc/std/stdint.h>
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 extern "C" {
 
@@ -126,16 +128,6 @@ IsNeedRestoreDownWindowPatch_1_13C::GetPatchAddressAndSize01() {
       );
     }
 
-    case ::d2::GameVersion::kLod1_14C: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2GFX,
-              0xF31CE
-          ),
-          0xF3209 - 0xF31CE
-      );
-    }
-
     case ::d2::GameVersion::kLod1_14D: {
       return PatchAddressAndSize(
           ::mapi::GameAddress::FromOffset(
@@ -144,6 +136,10 @@ IsNeedRestoreDownWindowPatch_1_13C::GetPatchAddressAndSize01() {
           ),
           0xF5C45 - 0xF5C0F
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }
@@ -185,16 +181,6 @@ IsNeedRestoreDownWindowPatch_1_13C::GetPatchAddressAndSize02() {
       );
     }
 
-    case ::d2::GameVersion::kLod1_14C: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2GFX,
-              0xF3209
-          ),
-          sizeof(kJeOpcodes)
-      );
-    }
-
     case ::d2::GameVersion::kLod1_14D: {
       return PatchAddressAndSize(
           ::mapi::GameAddress::FromOffset(
@@ -203,6 +189,10 @@ IsNeedRestoreDownWindowPatch_1_13C::GetPatchAddressAndSize02() {
           ),
           sizeof(kJeOpcodes)
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }

@@ -13,7 +13,7 @@ This is a reduced version of SGD2FreeRes that only contains what [D2DX](https://
 - Supports the Glide video mode through the D2DX wrapper only.
 
 ## Usage
-The DLL does nothing on its own and is meant to be loaded by D2DX. Singleplayer resolutions and other options are read from the config file.
+The DLL does nothing on its own and is meant to be loaded by D2DX. Singleplayer resolutions and other options are read from the config file. It is `SGD2FreeResolution.json`, unless the DLL has been renamed: `name.dll` then reads `name.json`.
 
 ## Multiplayer Use
 Multiplayer use is restricted to certain gateways. This cannot be changed easily and prevents unintentional abuse where it is not allowed (i.e. Battle.net). If used in unpermitted environments, the resolution is hardcoded to run with only 640x480 or 800x600. It is also still possible to be detected by anti-cheat systems and be banned for unauthorized modification of the game client, even if the functionality is ineffective. Where it is permitted, the resolutions are preset for the server.

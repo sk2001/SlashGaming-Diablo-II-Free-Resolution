@@ -46,6 +46,8 @@
 #include "patch_lod_1_14d.hpp"
 
 #include <stddef.h>
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 extern "C" {
 
@@ -110,6 +112,10 @@ DrawResolutionTextPatch_Lod1_14D::GetPatchAddressAndSize01() {
           ),
           0x7E5B1 - 0x7E5AB
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }

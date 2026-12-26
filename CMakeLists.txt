@@ -11,6 +11,12 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# Link the C/C++ runtime statically, so that the DLL does not require the
+# Visual C++ Redistributable. Must be set before adding the dependencies, some
+# of which declare an older CMake version.
+set(CMAKE_POLICY_DEFAULT_CMP0091 NEW)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
 # External dependencies
 add_subdirectory(external)
 
@@ -38,7 +44,6 @@ set(CPP_FILES
     "${PROJECT_DIR}/src/helper/abstract_version_patch.cpp"
     "${PROJECT_DIR}/src/helper/cel_file_collection.cc"
     "${PROJECT_DIR}/src/helper/custom_mpq.cc"
-    "${PROJECT_DIR}/src/helper/evaluation.c"
     "${PROJECT_DIR}/src/helper/game_resolution.cc"
     "${PROJECT_DIR}/src/helper/glide3x_d2dx.cpp"
     "${PROJECT_DIR}/src/helper/patch_address_and_size.cpp"

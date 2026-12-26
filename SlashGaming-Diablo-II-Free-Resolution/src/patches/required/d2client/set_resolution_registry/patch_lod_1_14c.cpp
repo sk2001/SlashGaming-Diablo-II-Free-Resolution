@@ -46,6 +46,8 @@
 #include "patch_lod_1_14c.hpp"
 
 #include <stddef.h>
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 extern "C" {
 
@@ -84,15 +86,6 @@ SetResolutionRegistryPatch_Lod1_14C::GetPatchAddressAndSize01() {
   ::d2::GameVersion running_game_version = ::d2::game_version::GetRunning();
 
   switch (running_game_version) {
-    case ::d2::GameVersion::kLod1_14C: {
-      return PatchAddressAndSize(
-          ::mapi::GameAddress::FromOffset(
-              ::d2::DefaultLibrary::kD2Client,
-              0x78E90
-          ),
-          0x78EBC - 0x78E90
-      );
-    }
 
     case ::d2::GameVersion::kLod1_14D: {
       return PatchAddressAndSize(
@@ -102,6 +95,10 @@ SetResolutionRegistryPatch_Lod1_14C::GetPatchAddressAndSize01() {
           ),
           0x7D0CC - 0x7D0A0
       );
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }

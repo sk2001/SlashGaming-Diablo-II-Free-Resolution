@@ -50,6 +50,8 @@
 #include <sgd2mapi.hpp>
 #include "patch_1_09d.hpp"
 #include "patch_1_13c.hpp"
+#include <mdc/wchar_t/filew.h>
+#include "../../../../helper/unsupported_game_version.hpp"
 
 namespace sgd2fr {
 namespace d2client {
@@ -79,6 +81,10 @@ Enable800InterfaceBarPatch::InitPatch() {
     case ::d2::GameVersion::k1_13D:
     case ::d2::GameVersion::kLod1_14D: {
       return new Enable800InterfaceBarPatch_1_13C();
+    }
+
+    default: {
+      ExitOnUnsupportedGameVersion(__FILEW__, __LINE__);
     }
   }
 }
