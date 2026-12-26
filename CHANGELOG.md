@@ -3,6 +3,11 @@
 ## SGD2FreeRes 3.1.0.1 (Not yet available)
 - Remove the dependency on MirD-Common-C, and use the modified
   SlashGaming Diablo II Modding API at sk2001/SlashGaming-Diablo-II-API.
+- Update SGD2MAPI:
+  - Stop with an error message on an unknown game version.
+  - Do not unload the game libraries while the DLL is unloading.
+  - Flush the instruction cache after patching the game.
+- Update RapidJSON.
 
 ## SGD2FreeRes 3.1.0.0 (December 26, 2026)
 - Reduce the project to what D2DX needs.
