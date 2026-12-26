@@ -46,7 +46,7 @@
 #include "patch_1_09d.hpp"
 
 #include <stddef.h>
-#include <mdc/wchar_t/filew.h>
+#include <wchar.h>
 #include "../../../../helper/unsupported_game_version.hpp"
 
 extern "C" {

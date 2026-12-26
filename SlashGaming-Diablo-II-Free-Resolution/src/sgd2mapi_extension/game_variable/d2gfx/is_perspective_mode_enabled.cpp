@@ -47,9 +47,9 @@
 
 #include <stddef.h>
 
-#include <mdc/std/stdint.h>
-#include <mdc/wchar_t/filew.h>
-#include <mdc/error/exit_on_error.hpp>
+#include <stdint.h>
+#include <wchar.h>
+#include <sgd2mapi_error.h>
 #include <sgd2mapi.hpp>
 
 namespace d2 {
@@ -60,7 +60,7 @@ using ::d2::DefaultLibrary;
 using ::d2::GameVersion;
 using ::d2::game_version::GetRunning;
 using ::mapi::GameAddress;
-using ::mdc::error::ExitOnConstantMappingError;
+using ::Mapi_ExitOnConstantMappingError;
 
 static intptr_t GetGameAddress() {
   ptrdiff_t offset;
@@ -88,7 +88,7 @@ static intptr_t GetGameAddress() {
     }
 
     default: {
-      ExitOnConstantMappingError(
+      ::Mapi_ExitOnConstantMappingError(
           __FILEW__, __LINE__, static_cast<int>(running_game_version));
       return NULL;
     }

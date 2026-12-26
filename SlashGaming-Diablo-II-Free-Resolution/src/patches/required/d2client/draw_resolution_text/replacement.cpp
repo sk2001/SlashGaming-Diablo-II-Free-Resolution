@@ -50,8 +50,8 @@
 #include <limits>
 #include <string>
 
-#include <mdc/wchar_t/filew.h>
-#include <mdc/error/exit_on_error.hpp>
+#include <wchar.h>
+#include <sgd2mapi_error.h>
 #include <sgd2mapi.hpp>
 #include "../../../../helper/game_resolution.hpp"
 
@@ -121,7 +121,7 @@ mapi::bool32 __cdecl Sgd2fr_D2Client_DrawResolutionText(
     }
 
     default: {
-      ::mdc::error::ExitOnConstantMappingError(
+      ::Mapi_ExitOnConstantMappingError(
           __FILEW__,
           __LINE__,
           static_cast<int>(running_game_version)

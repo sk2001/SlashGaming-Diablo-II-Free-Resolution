@@ -88,15 +88,11 @@ add_subdirectory("src")
 add_subdirectory(${PROJECT_DIR})
 
 add_dependencies(${PROJECT_NAME}
-    libMDCc
-    libMDCcpp98
     libSGD2MAPI
     SGD2FreeRes.Common
     rapidjson
     mjsoni)
 target_link_libraries(${PROJECT_NAME} PUBLIC
-    libMDCc
-    libMDCcpp98
     libSGD2MAPI
     SGD2FreeRes.Common
     rapidjson

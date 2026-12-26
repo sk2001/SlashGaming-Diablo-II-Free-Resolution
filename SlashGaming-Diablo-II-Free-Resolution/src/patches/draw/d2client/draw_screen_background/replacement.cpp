@@ -47,8 +47,8 @@
 
 #include <windows.h>
 
-#include <mdc/error/exit_on_error.hpp>
-#include <mdc/wchar_t/filew.h>
+#include <sgd2mapi_error.h>
+#include <wchar.h>
 #include <sgd2mapi.hpp>
 #include "../../../../config.hpp"
 #include "../../../../helper/cel_file_collection.hpp"
@@ -993,7 +993,7 @@ void Sgd2fr_D2Client_DrawScreenBackground() {
     }
 
     default: {
-      ::mdc::error::ExitOnConstantMappingError(
+      ::Mapi_ExitOnConstantMappingError(
           __FILEW__,
           __LINE__,
           static_cast<int>(screen_open_mode)

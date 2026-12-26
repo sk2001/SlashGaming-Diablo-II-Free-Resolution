@@ -47,8 +47,8 @@
 
 #include <stddef.h>
 
-#include <mdc/std/stdint.h>
-#include <mdc/wchar_t/filew.h>
+#include <stdint.h>
+#include <wchar.h>
 #include "../../../../helper/unsupported_game_version.hpp"
 
 extern "C" {

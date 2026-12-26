@@ -69,8 +69,8 @@
 
 #include <filesystem>
 
-#include <mdc/wchar_t/filew.h>
-#include <mdc/error/exit_on_error.hpp>
+#include <wchar.h>
+#include <sgd2mapi_error.h>
 
 /*
   ID2DXConfigurator is a pseudo-COM interface that can be used to integrate with D2DX.
@@ -138,7 +138,7 @@ static const char* const kGetConfiguratorFuncName =
 static GetConfiguratorFuncType GetConfiguratorFunc() {
   HMODULE glide3x_handle = GetModuleHandleW(L"glide3x.dll");
   if (glide3x_handle == nullptr) {
-    ::mdc::error::ExitOnWindowsFunctionError(
+    ::Mapi_ExitOnWindowsFunctionError(
         __FILEW__,
         __LINE__,
         L"GetModuleHandleW",
@@ -154,7 +154,7 @@ static GetConfiguratorFuncType GetConfiguratorFunc() {
   );
 
   if (raw_func_ptr == nullptr) {
-    ::mdc::error::ExitOnWindowsFunctionError(
+    ::Mapi_ExitOnWindowsFunctionError(
         __FILEW__,
         __LINE__,
         L"GetProcAddress",
@@ -188,7 +188,7 @@ bool IsD2dxGlideWrapper(const wchar_t* path) {
   }
 
   if (glide3x_handle == nullptr) {
-    ::mdc::error::ExitOnWindowsFunctionError(
+    ::Mapi_ExitOnWindowsFunctionError(
         __FILEW__,
         __LINE__,
         is_library_already_loaded

@@ -48,7 +48,7 @@
 
 #include <cstdlib>
 
-#include <mdc/error/exit_on_error.hpp>
+#include <sgd2mapi_error.h>
 #include <sgd2mapi.hpp>
 
 namespace sgd2fr {
@@ -58,7 +58,7 @@ namespace sgd2fr {
     const wchar_t* file,
     int line
 ) {
-  ::mdc::error::ExitOnConstantMappingError(
+  ::Mapi_ExitOnConstantMappingError(
       file,
       line,
       static_cast<int>(::d2::game_version::GetRunning())

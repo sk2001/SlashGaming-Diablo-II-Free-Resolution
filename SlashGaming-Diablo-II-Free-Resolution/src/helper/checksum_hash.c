@@ -49,8 +49,8 @@
 #include <stdio.h>
 #include <windows.h>
 
-#include <mdc/wchar_t/filew.h>
-#include <mdc/error/exit_on_error.h>
+#include <wchar.h>
+#include <sgd2mapi_error.h>
 
 static HCRYPTPROV crypt_provider;
 static int is_crypt_provider_init = 0;
@@ -70,7 +70,7 @@ static void InitCryptProvider(void) {
       CRYPT_VERIFYCONTEXT);
 
   if (!is_crypt_acquire_context_success) {
-    Mdc_Error_ExitOnWindowsFunctionError(
+    Mapi_ExitOnWindowsFunctionError(
         __FILEW__,
         __LINE__,
         L"CryptAcquireContextW",
@@ -96,7 +96,7 @@ static void DeinitCryptProvider(void) {
   is_crypt_release_context_success = CryptReleaseContext(crypt_provider, 0);
 
   if (!is_crypt_release_context_success) {
-    Mdc_Error_ExitOnWindowsFunctionError(
+    Mapi_ExitOnWindowsFunctionError(
         __FILEW__,
         __LINE__,
         L"CryptReleaseContext",
@@ -140,7 +140,7 @@ void Sha1_GenerateHash(
       &hash);
 
   if (!is_crypt_create_hash_success) {
-    Mdc_Error_ExitOnWindowsFunctionError(
+    Mapi_ExitOnWindowsFunctionError(
         __FILEW__,
         __LINE__,
         L"CryptCreateHash",
@@ -150,7 +150,7 @@ void Sha1_GenerateHash(
 
   is_crypt_hash_data_success = CryptHashData(hash, data, data_length, 0);
   if (!is_crypt_hash_data_success) {
-    Mdc_Error_ExitOnWindowsFunctionError(
+    Mapi_ExitOnWindowsFunctionError(
         __FILEW__,
         __LINE__,
         L"CryptHashData",
@@ -166,7 +166,7 @@ void Sha1_GenerateHash(
       &sha1_length,
       0);
   if (!is_crypt_get_hash_param_success) {
-    Mdc_Error_ExitOnWindowsFunctionError(
+    Mapi_ExitOnWindowsFunctionError(
         __FILEW__,
         __LINE__,
         L"CryptGetHashParam",
@@ -181,7 +181,7 @@ void Sha1_GenerateHash(
 
   is_crypt_destroy_hash_success = CryptDestroyHash(hash);
   if (!is_crypt_destroy_hash_success) {
-    Mdc_Error_ExitOnWindowsFunctionError(
+    Mapi_ExitOnWindowsFunctionError(
         __FILEW__,
         __LINE__,
         L"CryptDestroyHash",
