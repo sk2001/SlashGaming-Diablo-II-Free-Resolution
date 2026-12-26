@@ -1,5 +1,9 @@
 # SGD2FreeRes Changelog
 
+## SGD2FreeRes 3.1.0.1 (Not yet available)
+- Remove the dependency on MirD-Common-C, and use the modified
+  SlashGaming Diablo II Modding API at sk2001/SlashGaming-Diablo-II-API.
+
 ## SGD2FreeRes 3.1.0.0 (December 26, 2026)
 - Reduce the project to what D2DX needs.
   - Support 1.09D, 1.13C, 1.13D, and 1.14D only. Other versions are

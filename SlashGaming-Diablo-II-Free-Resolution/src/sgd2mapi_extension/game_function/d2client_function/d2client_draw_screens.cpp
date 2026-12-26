@@ -47,9 +47,9 @@
 
 #include <stddef.h>
 
-#include <mdc/std/stdint.h>
-#include <mdc/wchar_t/filew.h>
-#include <mdc/error/exit_on_error.hpp>
+#include <stdint.h>
+#include <wchar.h>
+#include <sgd2mapi_error.h>
 #include <sgd2mapi.hpp>
 
 namespace d2 {
@@ -91,7 +91,7 @@ static ::std::intptr_t GetGameAddress() {
     }
 
     default: {
-      ::mdc::error::ExitOnConstantMappingError(
+      ::Mapi_ExitOnConstantMappingError(
           __FILEW__,
           __LINE__,
           static_cast<int>(running_game_version)

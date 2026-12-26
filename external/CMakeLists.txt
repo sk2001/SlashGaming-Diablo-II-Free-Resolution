@@ -186,10 +186,6 @@ cmake_minimum_required(VERSION 3.11)
 
 include(FetchContent)
 
-FetchContent_Declare(MDC
-    SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/MirD-Common-C"
-)
-
 FetchContent_Declare(SGD2MAPI
     SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/SlashGaming-Diablo-II-API"
 )
@@ -202,4 +198,4 @@ add_library(rapidjson INTERFACE)
 target_include_directories(rapidjson INTERFACE
       "${CMAKE_CURRENT_SOURCE_DIR}/rapidjson/include/")
 
-FetchContent_MakeAvailable(MDC SGD2MAPI)
+FetchContent_MakeAvailable(SGD2MAPI)

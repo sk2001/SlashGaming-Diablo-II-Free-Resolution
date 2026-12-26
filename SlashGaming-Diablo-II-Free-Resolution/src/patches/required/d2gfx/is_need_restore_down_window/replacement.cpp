@@ -45,8 +45,8 @@
 
 #include "replacement.hpp"
 
-#include <mdc/error/exit_on_error.hpp>
-#include <mdc/wchar_t/filew.h>
+#include <sgd2mapi_error.h>
+#include <wchar.h>
 #include <sgd2mapi.hpp>
 
 #include "../../../../helper/game_resolution.hpp"
@@ -62,7 +62,7 @@ int __cdecl Sgd2fr_D2GFX_IsNeedRestoreDownWindowPatch() {
   );
 
   if (!is_get_client_rect_success) {
-    ::mdc::error::ExitOnWindowsFunctionError(
+    ::Mapi_ExitOnWindowsFunctionError(
         __FILEW__,
         __LINE__,
         L"GetClientRect",

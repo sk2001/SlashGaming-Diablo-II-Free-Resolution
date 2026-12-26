@@ -50,7 +50,7 @@
 #include <sgd2mapi.hpp>
 #include "patch_1_13c.hpp"
 #include "patch_lod_1_14d.hpp"
-#include <mdc/wchar_t/filew.h>
+#include <wchar.h>
 #include "../../../../helper/unsupported_game_version.hpp"
 
 namespace sgd2fr {

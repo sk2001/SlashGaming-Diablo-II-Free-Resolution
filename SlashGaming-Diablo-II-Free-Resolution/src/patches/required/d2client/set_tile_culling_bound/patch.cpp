@@ -56,7 +56,7 @@
 #include "../../../../helper/abstract_version_patch.hpp"
 #include "patch_1_07.hpp"
 #include "patch_1_11.hpp"
-#include <mdc/wchar_t/filew.h>
+#include <wchar.h>
 #include "../../../../helper/unsupported_game_version.hpp"
 
 namespace sgd2fr {

@@ -51,8 +51,8 @@
 #include <set>
 #include <utility>
 
-#include <mdc/error/exit_on_error.hpp>
-#include <mdc/wchar_t/filew.h>
+#include <sgd2mapi_error.h>
+#include <wchar.h>
 #include <sgd2mapi.hpp>
 #include "../config.hpp"
 #include "../compile_time_switch.hpp"
@@ -460,7 +460,7 @@ Resolution GetVideoModeDisplayResolution() {
       };
 
     default:
-      ::mdc::error::ExitOnConstantMappingError(
+      ::Mapi_ExitOnConstantMappingError(
           __FILEW__, __LINE__, static_cast<int>(running_video_mode));
 
       return { 0, 0 };

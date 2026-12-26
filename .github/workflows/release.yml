@@ -69,7 +69,6 @@ jobs:
           $licenses = @{
             'd2dx' = 'SlashGaming-Diablo-II-Free-Resolution/third_party/d2dx/*'
             'SlashGaming-Diablo-II-API' = 'external/SlashGaming-Diablo-II-API/LICENSE.md', 'external/SlashGaming-Diablo-II-API/COPYING'
-            'MirD-Common-C' = 'external/MirD-Common-C/LICENSE.md', 'external/MirD-Common-C/COPYING'
             'Multi-JSON-Interface' = 'external/Multi-JSON-Interface/LICENSE.md', 'external/Multi-JSON-Interface/Apache LICENSE-2.0.txt'
             'rapidjson' = 'external/rapidjson/license.txt'
           }

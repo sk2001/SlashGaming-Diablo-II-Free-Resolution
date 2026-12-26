@@ -45,8 +45,8 @@
 
 #include "replacement.hpp"
 
-#include <mdc/error/exit_on_error.hpp>
-#include <mdc/wchar_t/filew.h>
+#include <sgd2mapi_error.h>
+#include <wchar.h>
 #include <sgd2mapi.hpp>
 
 #include "../../../../helper/game_resolution.hpp"

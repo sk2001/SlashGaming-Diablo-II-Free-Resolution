@@ -54,8 +54,8 @@
 #include <string>
 #include <system_error>
 
-#include <mdc/error/exit_on_error.hpp>
-#include <mdc/wchar_t/filew.h>
+#include <sgd2mapi_error.h>
+#include <wchar.h>
 #include <mjsoni/rapid_json_config_reader.hpp>
 #include "compile_time_switch.hpp"
 #include "helper/game_resolution.hpp"
@@ -465,7 +465,7 @@ mjsoni::RapidJsonConfigReader ReadConfig(
 
   bool is_read = config_reader.Read();
   if (!is_read) {
-    ::mdc::error::ExitOnGeneralError(
+    ::Mapi_ExitOnGeneralError(
         L"Error",
         L"Failed to read config in %ls. The file may be missing read "
             L"permissions, or the config is not strictly JSON "
@@ -481,7 +481,7 @@ mjsoni::RapidJsonConfigReader ReadConfig(
 
   bool is_missing_entry_added = AddMissingConfigEntries(config_reader);
   if (!is_missing_entry_added) {
-    ::mdc::error::ExitOnGeneralError(
+    ::Mapi_ExitOnGeneralError(
         L"Error",
         L"Failed add missing entries to the config in %ls.",
         __FILEW__,

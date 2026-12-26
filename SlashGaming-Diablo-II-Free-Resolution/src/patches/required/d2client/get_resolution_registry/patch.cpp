@@ -51,7 +51,7 @@
 #include "patch_1_09d.hpp"
 #include "patch_1_13c.hpp"
 #include "patch_lod_1_14c.hpp"
-#include <mdc/wchar_t/filew.h>
+#include <wchar.h>
 #include "../../../../helper/unsupported_game_version.hpp"
 
 namespace sgd2fr {
