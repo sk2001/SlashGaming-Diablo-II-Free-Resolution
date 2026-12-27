@@ -48,8 +48,8 @@
 #include <stddef.h>
 
 #include <sgd2mapi.hpp>
-#include "../../../../config.hpp"
-#include "../../../../helper/game_resolution.hpp"
+#include "config.hpp"
+#include "helper/game_resolution.hpp"
 
 namespace sgd2fr::patches {
 

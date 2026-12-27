@@ -47,8 +47,8 @@
 
 #include <sgd2mapi.hpp>
 
-#include "../../../../helper/game_resolution.hpp"
-#include "../../../../helper/glide3x_d2dx.hpp"
+#include "helper/game_resolution.hpp"
+#include "helper/glide3x_d2dx.hpp"
 
 namespace sgd2fr::patches {
 

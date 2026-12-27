@@ -8,6 +8,8 @@
   - Do not unload the game libraries while the DLL is unloading.
   - Flush the instruction cache after patching the game.
 - Update RapidJSON.
+- Building no longer requires Git LFS or a short source path. The DLL
+  no longer has an icon.
 
 ## SGD2FreeRes 3.1.0.0 (December 26, 2026)
 - Reduce the project to what D2DX needs.

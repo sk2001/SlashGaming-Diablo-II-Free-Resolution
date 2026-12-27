@@ -46,8 +46,8 @@
 #include "replacement.hpp"
 
 #include <sgd2mapi.hpp>
-#include "../../../../helper/800_interface_bar.hpp"
-#include "../../../../helper/game_resolution.hpp"
+#include "helper/800_interface_bar.hpp"
+#include "helper/game_resolution.hpp"
 
 namespace sgd2fr::patches {
 

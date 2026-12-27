@@ -46,8 +46,8 @@
 #ifndef SGD2FR_PATCHES_DRAW_D2CLIENT_DRAW_SUMMIT_BACKGROUND_PATCH_HPP_
 #define SGD2FR_PATCHES_DRAW_D2CLIENT_DRAW_SUMMIT_BACKGROUND_PATCH_HPP_
 
-#include "../../../../helper/abstract_multiversion_patch.hpp"
-#include "../../../../helper/abstract_version_patch.hpp"
+#include "helper/abstract_multiversion_patch.hpp"
+#include "helper/abstract_version_patch.hpp"
 
 namespace sgd2fr {
 namespace d2client {

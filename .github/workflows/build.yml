@@ -16,19 +16,14 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: recursive
-          lfs: true
 
       - uses: ilammy/setup-nasm@v1
 
-      # SGD2MAPI's include paths exceed the Windows limit of 260 characters
-      # from the default workspace, so build through a short drive letter.
       - name: Configure
-        run: |
-          subst X: "${{ github.workspace }}"
-          cmake -S X:\ -B X:\build -A Win32 -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+        run: cmake -S . -B build -A Win32 -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
       - name: Build
-        run: cmake --build X:\build --config Release --target SGD2FreeRes --parallel
+        run: cmake --build build --config Release --target SGD2FreeRes --parallel
 
       - uses: actions/upload-artifact@v7
         with:

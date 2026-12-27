@@ -43,7 +43,7 @@
  *  work.
  */
 
-#include "../include/sgd2fml_mod_exports.h"
+#include "sgd2fml_mod_exports.h"
 
 #include <mutex>
 

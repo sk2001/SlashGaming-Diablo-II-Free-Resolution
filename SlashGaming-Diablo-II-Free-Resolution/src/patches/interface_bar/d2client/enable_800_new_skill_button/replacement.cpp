@@ -47,7 +47,7 @@
 
 #include <sgd2mapi.hpp>
 
-#include "../../../../helper/800_interface_bar.hpp"
+#include "helper/800_interface_bar.hpp"
 #include "sgd2fr/common/position.h"
 
 namespace sgd2fr::patches {

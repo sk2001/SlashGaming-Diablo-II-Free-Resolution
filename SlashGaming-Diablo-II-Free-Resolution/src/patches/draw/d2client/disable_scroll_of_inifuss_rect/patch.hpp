@@ -46,8 +46,8 @@
 #ifndef SGD2FR_PATCHES_DRAW_D2CLIENT_DISABLE_SCROLL_OF_INIFUSS_RECT_PATCH_HPP_
 #define SGD2FR_PATCHES_DRAW_D2CLIENT_DISABLE_SCROLL_OF_INIFUSS_RECT_PATCH_HPP_
 
-#include "../../../../helper/abstract_multiversion_patch.hpp"
-#include "../../../../helper/abstract_version_patch.hpp"
+#include "helper/abstract_multiversion_patch.hpp"
+#include "helper/abstract_version_patch.hpp"
 
 namespace sgd2fr {
 namespace d2client {

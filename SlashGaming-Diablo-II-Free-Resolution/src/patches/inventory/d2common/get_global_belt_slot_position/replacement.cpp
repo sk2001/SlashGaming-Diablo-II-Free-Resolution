@@ -48,10 +48,10 @@
 #include <windows.h>
 
 #include <sgd2mapi.hpp>
-#include "../../../../config.hpp"
-#include "../../../../helper/cel_file_collection.hpp"
-#include "../../../../helper/game_resolution.hpp"
-#include "../../../../helper/position_realignment.hpp"
+#include "config.hpp"
+#include "helper/cel_file_collection.hpp"
+#include "helper/game_resolution.hpp"
+#include "helper/position_realignment.hpp"
 
 namespace sgd2fr::patches {
 

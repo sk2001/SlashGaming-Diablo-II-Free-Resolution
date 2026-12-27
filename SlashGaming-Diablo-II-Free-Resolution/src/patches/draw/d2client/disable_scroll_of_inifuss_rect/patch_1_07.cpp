@@ -47,7 +47,7 @@
 
 #include <stddef.h>
 #include <wchar.h>
-#include "../../../../helper/unsupported_game_version.hpp"
+#include "helper/unsupported_game_version.hpp"
 
 namespace sgd2fr {
 namespace d2client {

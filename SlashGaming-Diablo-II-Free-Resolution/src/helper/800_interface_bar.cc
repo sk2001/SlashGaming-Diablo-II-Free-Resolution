@@ -46,7 +46,7 @@
 #include "800_interface_bar.hpp"
 
 #include <sgd2mapi.hpp>
-#include "../config.hpp"
+#include "config.hpp"
 #include "game_resolution.hpp"
 
 #include "sgd2fr/common/position.h"

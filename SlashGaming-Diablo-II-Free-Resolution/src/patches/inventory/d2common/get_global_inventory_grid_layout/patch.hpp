@@ -46,8 +46,8 @@
 #ifndef SGD2FR_PATCHES_INVENTORY_D2COMMON_GET_GLOBAL_INVENTORY_GRID_LAYOUT_PATCH_HPP_
 #define SGD2FR_PATCHES_INVENTORY_D2COMMON_GET_GLOBAL_INVENTORY_GRID_LAYOUT_PATCH_HPP_
 
-#include "../../../../helper/abstract_multiversion_patch.hpp"
-#include "../../../../helper/abstract_version_patch.hpp"
+#include "helper/abstract_multiversion_patch.hpp"
+#include "helper/abstract_version_patch.hpp"
 
 namespace sgd2fr {
 namespace d2common {

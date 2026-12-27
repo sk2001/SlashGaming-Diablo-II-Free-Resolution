@@ -50,10 +50,10 @@
 #include <sgd2mapi_error.h>
 #include <wchar.h>
 #include <sgd2mapi.hpp>
-#include "../../../../config.hpp"
-#include "../../../../helper/cel_file_collection.hpp"
-#include "../../../../helper/game_resolution.hpp"
-#include "../../../../sgd2mapi_extension/sgd2mapi_extension.hpp"
+#include "config.hpp"
+#include "helper/cel_file_collection.hpp"
+#include "helper/game_resolution.hpp"
+#include "sgd2mapi_extension/sgd2mapi_extension.hpp"
 
 namespace sgd2fr {
 namespace {

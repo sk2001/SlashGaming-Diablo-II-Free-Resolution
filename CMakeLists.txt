@@ -78,6 +78,9 @@ set(SOURCE_FILES
 
 # Output DLL
 add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES})
+target_include_directories(${PROJECT_NAME} PRIVATE
+    "${PROJECT_DIR}/src"
+    "${PROJECT_DIR}/include")
 target_precompile_headers(${PROJECT_NAME} PRIVATE
     "$<$<COMPILE_LANGUAGE:C>:${PCH_C_FILES}>"
     "$<$<COMPILE_LANGUAGE:CXX>:${PCH_CXX_FILES}>"
