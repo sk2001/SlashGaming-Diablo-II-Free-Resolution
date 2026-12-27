@@ -87,6 +87,7 @@ std::string_view GetInterfaceBarBackgroundRightImagePath();
 
 bool IsScreenBorderFrameEnabled();
 bool IsUseOriginalScreenBorderFrame();
+bool IsTransparentScreenBackground();
 
 bool Is800InterfaceBarEnabled();
 

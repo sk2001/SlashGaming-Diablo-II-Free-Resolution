@@ -953,6 +953,32 @@ void DrawRightScreenBackgroundRibbon() {
   }
 }
 
+/*
+ * With a transparent background, only the frame around the panel is drawn,
+ * so that the game world stays visible elsewhere.
+ */
+static void DrawLeftSide() {
+  if (config::IsTransparentScreenBackground()) {
+    DrawLeftScreenBorderFrame();
+    return;
+  }
+
+  DrawLeftScreenBackground();
+  DrawLeftScreenBorderFrame();
+  DrawLeftScreenBackgroundRibbon();
+}
+
+static void DrawRightSide() {
+  if (config::IsTransparentScreenBackground()) {
+    DrawRightScreenBorderFrame();
+    return;
+  }
+
+  DrawRightScreenBackground();
+  DrawRightScreenBorderFrame();
+  DrawRightScreenBackgroundRibbon();
+}
+
 } // namespace
 
 void Sgd2fr_D2Client_DrawScreenBackground() {
@@ -965,29 +991,21 @@ void Sgd2fr_D2Client_DrawScreenBackground() {
     }
 
     case ::d2::ScreenOpenMode::kRight: {
-      DrawRightScreenBackground();
-      DrawRightScreenBorderFrame();
-      DrawRightScreenBackgroundRibbon();
+      DrawRightSide();
 
       break;
     }
 
     case ::d2::ScreenOpenMode::kLeft: {
-      DrawLeftScreenBackground();
-      DrawLeftScreenBorderFrame();
-      DrawLeftScreenBackgroundRibbon();
+      DrawLeftSide();
 
       break;
     }
 
     case ::d2::ScreenOpenMode::kBoth: {
-      DrawLeftScreenBackground();
-      DrawLeftScreenBorderFrame();
-      DrawLeftScreenBackgroundRibbon();
+      DrawLeftSide();
 
-      DrawRightScreenBackground();
-      DrawRightScreenBorderFrame();
-      DrawRightScreenBackgroundRibbon();
+      DrawRightSide();
 
       break;
     }

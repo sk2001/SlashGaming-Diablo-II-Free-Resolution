@@ -60,7 +60,7 @@ class DrawScreenBackgroundPatch_1_09D
 
  private:
   enum {
-    kPatchesCount = 3
+    kPatchesCount = 8
   };
 
   ::mapi::GamePatch patches_[kPatchesCount];

@@ -44,6 +44,8 @@
  */
 
 #include "patch_1_09d.hpp"
+#include "config.hpp"
+#include "patches/required/d2client/set_tile_culling_bound/replacement.hpp"
 
 #include <stddef.h>
 #include <wchar.h>
@@ -60,7 +62,10 @@ namespace sgd2fr {
 namespace d2client {
 
 DrawScreenBackgroundPatch_1_09D::DrawScreenBackgroundPatch_1_09D()
-    : AbstractVersionPatch(this->patches_, kPatchesCount) {
+    : AbstractVersionPatch(
+          this->patches_,
+          config::IsTransparentScreenBackground() ? kPatchesCount : kPatchesCount - 5
+      ) {
   // Draw the new screen background.
   PatchAddressAndSize patch_address_and_size_01 = GetPatchAddressAndSize01();
   ::mapi::GamePatch patch_01 = ::mapi::GamePatch::MakeGameBranchPatch(
@@ -86,6 +91,53 @@ DrawScreenBackgroundPatch_1_09D::DrawScreenBackgroundPatch_1_09D()
       patch_address_and_size_03.second
   );
   this->patches_[2].Swap(patch_03);
+
+  if (config::IsTransparentScreenBackground()) {
+    // The game skips parts of the drawing of the world while both sides have
+    // a panel open: its tiles, their preparation and the world cells.
+    static constexpr struct { int offset; int size; } kBothPanelsTests[] = {
+        { 0x56FA3, 2 }, { 0x4CAF0, 2 }, { 0x7617D, 2 }
+    };
+
+    for (int i = 0; i < 3; i += 1) {
+      ::mapi::GamePatch nop_patch = ::mapi::GamePatch::MakeGameNopPatch(
+          ::mapi::GameAddress::FromOffset(
+              ::d2::DefaultLibrary::kD2Client,
+              kBothPanelsTests[i].offset
+          ),
+          kBothPanelsTests[i].size
+      );
+      this->patches_[3 + i].Swap(nop_patch);
+    }
+
+    // With one panel open, prepare the world cells under it too.
+    ::mapi::GamePatch cells_patch = ::mapi::GamePatch::MakeGameBranchPatch(
+        ::mapi::GameAddress::FromOffset(
+            ::d2::DefaultLibrary::kD2Client,
+            0xDDBC3
+        ),
+        ::mapi::BranchType::kCall,
+        reinterpret_cast<void (*)()>(
+            &::sgd2fr::patches::Sgd2fr_D2Client_SetViewCellsRect
+        ),
+        6
+    );
+    this->patches_[6].Swap(cells_patch);
+
+    // Without this, the ground stays unlit, so black, under an open panel.
+    ::mapi::GamePatch light_patch = ::mapi::GamePatch::MakeGameBranchPatch(
+        ::mapi::GameAddress::FromOffset(
+            ::d2::DefaultLibrary::kD2Client,
+            0xDDC4F
+        ),
+        ::mapi::BranchType::kCall,
+        reinterpret_cast<void (*)()>(
+            &::sgd2fr::patches::Sgd2fr_D2Client_SetLightGridOrigin
+        ),
+        5
+    );
+    this->patches_[7].Swap(light_patch);
+  }
 }
 
 PatchAddressAndSize

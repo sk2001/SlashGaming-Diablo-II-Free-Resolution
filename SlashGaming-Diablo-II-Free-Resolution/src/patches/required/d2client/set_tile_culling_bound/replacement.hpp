@@ -46,12 +46,22 @@
 #ifndef SGD2FR_PATCHES_REQUIRED_D2CLIENT_SET_TILE_CULLING_BOUND_REPLACEMENT_HPP_
 #define SGD2FR_PATCHES_REQUIRED_D2CLIENT_SET_TILE_CULLING_BOUND_REPLACEMENT_HPP_
 
+#include <windows.h>
+
 namespace sgd2fr::patches {
 
 struct CullingSpec;
 
 extern "C" void __cdecl Sgd2fr_D2Client_SetTileCullingBound(
     CullingSpec* culling_spec, int left, int top, int right, int bottom);
+
+// Replaces the call to SetRect that bounds the world cells to prepare
+BOOL __stdcall Sgd2fr_D2Client_SetViewCellsRect(
+    RECT* rect, int left, int top, int right, int bottom);
+
+// Replaces the call that gives the first cell of the light grid
+void __stdcall Sgd2fr_D2Client_SetLightGridOrigin(
+    int x, int y, int* cell_x, int* cell_y);
 
 }  // namespace sgd2fr::patches
 

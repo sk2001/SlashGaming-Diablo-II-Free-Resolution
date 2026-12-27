@@ -54,6 +54,7 @@
 #include <string>
 #include <system_error>
 
+#include <sgd2mapi.hpp>
 #include <sgd2mapi_error.h>
 #include <wchar.h>
 #include <mjsoni/rapid_json_config_reader.hpp>
@@ -163,6 +164,11 @@ constexpr bool kDefaultIsScreenBorderFrameEnabled = true;
 constexpr std::string_view kIsUseOriginalScreenBorderFrameKey =
     "Use Original Screen Border Frame?";
 constexpr bool kDefaultIsUseOriginalScreenBorderFrame = false;
+
+// Leaves the game world visible around the panels
+constexpr std::string_view kIsTransparentScreenBackgroundKey =
+    "Transparent Screen Background?";
+constexpr bool kDefaultIsTransparentScreenBackground = false;
 
 // Is 800 Interface Bar Enabled
 constexpr std::string_view kIs800InterfaceBarEnabledKey =
@@ -437,6 +443,14 @@ bool AddMissingConfigEntries(
         kDefaultIsUseOriginalScreenBorderFrame,
         kMainEntryKey,
         kIsUseOriginalScreenBorderFrameKey
+    );
+  }
+
+  if (!config_reader.HasBool(kMainEntryKey, kIsTransparentScreenBackgroundKey)) {
+    config_reader.SetDeepBool(
+        kDefaultIsTransparentScreenBackground,
+        kMainEntryKey,
+        kIsTransparentScreenBackgroundKey
     );
   }
 
@@ -753,6 +767,25 @@ bool IsUseOriginalScreenBorderFrame() {
   );
 
   return is_use_screen_border_frame;
+}
+
+bool IsTransparentScreenBackground() {
+  static bool is_transparent_screen_background;
+
+  std::call_once(
+      GetOnceFlag(kMainEntryKey, kIsTransparentScreenBackgroundKey),
+      [=] () {
+        is_transparent_screen_background = GetConfigReader()
+            .GetBool(
+                kMainEntryKey,
+                kIsTransparentScreenBackgroundKey
+            );
+      }
+  );
+
+  // The game is only made to draw the world under the panels in 1.14D.
+  return is_transparent_screen_background
+      && ::d2::game_version::GetRunning() == ::d2::GameVersion::kLod1_14D;
 }
 
 bool Is800InterfaceBarEnabled() {
