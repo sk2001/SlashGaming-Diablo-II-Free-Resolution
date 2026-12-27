@@ -20,9 +20,10 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 # External dependencies
 add_subdirectory(external)
 
-# Enable NASM
-set(CMAKE_ASM_NASM_OBJECT_FORMAT win32)
-enable_language(ASM_NASM)
+# The patch shims are assembled with MASM, which comes with Visual Studio
+# The shims have no exception handler: the DLL can keep the SafeSEH table
+set(CMAKE_ASM_MASM_FLAGS_INIT "/safeseh")
+enable_language(ASM_MASM)
 
 # Remove MinGW compiled binary "lib" prefix
 if (MINGW)
@@ -57,7 +58,7 @@ set(CPP_FILES
     "${PROJECT_DIR}/src/helper/checksum_hash.c"
 )
 
-set(NASM_FILES
+set(ASM_FILES
     "${PROJECT_DIR}/src/helper/cel_file_collection_asm.asm"
 )
 
@@ -73,7 +74,7 @@ set(SOURCE_FILES
     ${RESOURCE_FILES}
 
     ${CPP_FILES}
-    ${NASM_FILES}
+    ${ASM_FILES}
 )
 
 # Output DLL

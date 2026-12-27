@@ -5,11 +5,11 @@ target_sources(${PROJECT_NAME}
 
         "patch_1_13c.cpp"
         "patch_1_13c.hpp"
-        "patch_1_13c_shim_d2win_resize_window_on_maximize.asm"
+        "maximize_1_13c.asm"
 
         "patch_lod_1_14d.cpp"
         "patch_lod_1_14d.hpp"
-        "patch_lod_1_14d_shim_d2win_resize_window_on_maximize.asm"
+        "maximize_lod_1_14d.asm"
 
         "replacement.cpp"
         "replacement.hpp"

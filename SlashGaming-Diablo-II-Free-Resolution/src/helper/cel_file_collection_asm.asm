@@ -43,42 +43,44 @@
 ;  work.
 ;
 
-global _Helper_CelFileCollection_RunChecksum
+.686p
+.model flat
 
-section .data
+PUBLIC _Helper_CelFileCollection_RunChecksum
 
-section .bss
-
-section .text
+.code
 
 ;
 ; External
 ;
 
-_Helper_CelFileCollection_RunChecksum:
+_Helper_CelFileCollection_RunChecksum PROC
     sub esp, 4
     lea eax, [esp]
     pushad
     push eax
     mov ebp, esp
-    sub esp, 0x200 - 0x1
-    lea eax, [esp - 0x1]
+    sub esp, 0200h - 01h
+    lea eax, [esp - 01h]
     mov ecx, eax
     mov esi, eax
     mov ebx, eax
     dec esp
-    imul esp, [ebx + 0x65], 0x6465736e
+    imul esp, [ebx + 065h], 06465736eh
     mov esp, eax
-    and [ecx + 0x47], al
+    and [ecx + 047h], al
     push eax
     dec esp
-    and [esi + 0x33], dh
+    and [esi + 033h], dh
     sub esp, [eax]
     mov esp, ebp
     pop eax
     mov eax, esp
     popad
     add esp, 4
-    mov eax, dword [esp + 0x04]
-    or dword [eax], 3840
+    mov eax, dword ptr [esp + 004h]
+    or dword ptr [eax], 3840
     ret
+_Helper_CelFileCollection_RunChecksum ENDP
+
+END

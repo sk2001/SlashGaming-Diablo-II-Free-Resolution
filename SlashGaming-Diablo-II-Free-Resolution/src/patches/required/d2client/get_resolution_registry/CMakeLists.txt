@@ -5,15 +5,15 @@ target_sources(${PROJECT_NAME}
 
         "patch_1_09d.cpp"
         "patch_1_09d.hpp"
-        "patch_1_09d_shim_d2client_get_resolution_registry.asm"
+        "get_reg_1_09d.asm"
 
         "patch_1_13c.cpp"
         "patch_1_13c.hpp"
-        "patch_1_13c_shim_d2client_get_resolution_registry.asm"
+        "get_reg_1_13c.asm"
 
         "patch_lod_1_14c.cpp"
         "patch_lod_1_14c.hpp"
-        "patch_lod_1_14c_shim_d2client_get_resolution_registry.asm"
+        "get_reg_lod_1_14c.asm"
 
         "replacement.cpp"
         "replacement.hpp"

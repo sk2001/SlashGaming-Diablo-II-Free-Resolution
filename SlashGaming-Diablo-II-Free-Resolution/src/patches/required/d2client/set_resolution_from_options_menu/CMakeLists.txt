@@ -5,11 +5,11 @@ target_sources(${PROJECT_NAME}
 
         "patch_1_09.cpp"
         "patch_1_09.hpp"
-        "patch_1_09_shim_d2client_set_resolution_from_options_menu.asm"
+        "options_res_1_09.asm"
 
         "patch_1_13c.cpp"
         "patch_1_13c.hpp"
-        "patch_1_13c_shim_d2client_set_resolution_from_options_menu.asm"
+        "options_res_1_13c.asm"
 
         "replacement.cpp"
         "replacement.hpp"
