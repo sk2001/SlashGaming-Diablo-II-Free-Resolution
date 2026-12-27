@@ -45,14 +45,33 @@
 
 #include "replacement.hpp"
 
+#include "config.hpp"
+
 #include <windows.h>
 
 #include <stdint.h>
+
+#include <sgd2mapi.hpp>
 
 #include "sgd2mapi_extension/game_variable/d2gfx/is_perspective_mode_enabled.hpp"
 
 namespace sgd2fr::patches {
 namespace {
+
+/*
+ * With one panel open, the game moves the whole view aside by a quarter of the
+ * screen, but still prepares the world as if it had not. This gives how far
+ * from there the visible part starts. Only known for 1.14D.
+ */
+static int GetHiddenViewOffset() {
+  static const int* panel_view_shift = reinterpret_cast<const int*>(
+      ::mapi::GameAddress::FromOffset(
+          ::d2::DefaultLibrary::kD2Client,
+          0x3A5214
+      ).raw_address());
+
+  return -*panel_view_shift;
+}
 
 using ::d2::d2gfx::GetIsPerspectiveModeEnabled;
 using ::d2::d2client::GetGeneralDisplayHeight;
@@ -130,7 +149,33 @@ void __cdecl Sgd2fr_D2Client_SetTileCullingBound(
     tile_culling_rect->bottom -= static_cast<int>(height2 * ratio);
   }
 
+  // With a panel open, the game shifts the view but not this window, which
+  // leaves tiles out under the panel. They show with a transparent background.
+  if (::sgd2fr::config::IsTransparentScreenBackground()) {
+    tile_culling_rect->left -= width / 4;
+    tile_culling_rect->right += width / 4;
+  }
+
   culling_spec->flags |= 0x1;
+}
+
+BOOL __stdcall Sgd2fr_D2Client_SetViewCellsRect(
+    RECT* rect, int left, int top, int right, int bottom) {
+  int offset = GetHiddenViewOffset();
+  return SetRect(rect, left + offset, top, right + offset, bottom);
+}
+
+void __stdcall Sgd2fr_D2Client_SetLightGridOrigin(
+    int x, int y, int* cell_x, int* cell_y) {
+  // The game's function that converts a position to a cell of the light grid.
+  using ToCellFunc = void (__stdcall*)(int, int, int*, int*);
+  static const ToCellFunc to_cell = reinterpret_cast<ToCellFunc>(
+      ::mapi::GameAddress::FromOffset(
+          ::d2::DefaultLibrary::kD2Client,
+          0x243340
+      ).raw_address());
+
+  to_cell(x + GetHiddenViewOffset(), y, cell_x, cell_y);
 }
 
 }  // namespace sgd2fr::patches

@@ -7,6 +7,7 @@ This is a modified version of [SlashGaming Diablo II Free Resolution](https://gi
 - Enables selecting user-specified resolutions from the Video Options menu.
 - Automatically adjusts the positions of inventory and UI elements, using 800x600 as a base for positions.
 - Allows limited customization of the UI.
+- On 1.14D, can leave the game world visible around the inventory, character and stash panels, instead of the stone background (`Transparent Screen Background?`, off by default).
 
 ## Compatibility
 - Supports 1.09D, 1.13C, 1.13D, and 1.14D. Other versions are left unmodified.
@@ -16,6 +17,8 @@ This is a modified version of [SlashGaming Diablo II Free Resolution](https://gi
 The DLL does nothing on its own and is meant to be loaded by D2DX. Singleplayer resolutions and other options are read from the config file. It is `SGD2FreeResolution.json`, unless the DLL has been renamed: `name.dll` then reads `name.json`.
 
 ## Multiplayer Use
+A transparent screen background shows more of the world than the original game while a panel is open. Keep it off where this is not allowed.
+
 Multiplayer use is restricted to certain gateways. This cannot be changed easily and prevents unintentional abuse where it is not allowed (i.e. Battle.net). If used in unpermitted environments, the resolution is hardcoded to run with only 640x480 or 800x600. It is also still possible to be detected by anti-cheat systems and be banned for unauthorized modification of the game client, even if the functionality is ineffective. Where it is permitted, the resolutions are preset for the server.
 
 Any server owner that wishes to authorize the usage of SGD2FreeRes on their server should contact Mir Drualga on the SlashDiablo Discord.

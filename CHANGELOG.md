@@ -12,6 +12,8 @@
   no longer has an icon.
 - Assemble the patch shims with MASM: NASM is no longer required.
 - The test framework of RapidJSON is no longer downloaded.
+- Add the option `Transparent Screen Background?` for 1.14D, off by default:
+  the game world shows around the panels.
 
 ## SGD2FreeRes 3.1.0.0 (December 26, 2026)
 - Reduce the project to what D2DX needs.
