@@ -45,7 +45,7 @@
 
 #include "replacement.hpp"
 
-#include "../../../../helper/cel_file_collection.hpp"
+#include "helper/cel_file_collection.hpp"
 
 namespace sgd2fr::patches {
 

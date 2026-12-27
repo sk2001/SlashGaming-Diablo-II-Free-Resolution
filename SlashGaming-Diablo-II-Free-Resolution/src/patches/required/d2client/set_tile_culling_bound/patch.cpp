@@ -52,12 +52,12 @@
 
 #include <stddef.h>
 
-#include "../../../../helper/abstract_multiversion_patch.hpp"
-#include "../../../../helper/abstract_version_patch.hpp"
+#include "helper/abstract_multiversion_patch.hpp"
+#include "helper/abstract_version_patch.hpp"
 #include "patch_1_07.hpp"
 #include "patch_1_11.hpp"
 #include <wchar.h>
-#include "../../../../helper/unsupported_game_version.hpp"
+#include "helper/unsupported_game_version.hpp"
 
 namespace sgd2fr {
 namespace d2client {

@@ -49,7 +49,7 @@
 #include <wchar.h>
 #include <sgd2mapi.hpp>
 
-#include "../../../../helper/game_resolution.hpp"
+#include "helper/game_resolution.hpp"
 
 namespace sgd2fr::patches {
 

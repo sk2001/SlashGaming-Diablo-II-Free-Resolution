@@ -47,8 +47,8 @@
 #define SGD2FR_PATCHES_REQUIRED_D2GFX_SET_DISPLAY_WIDTH_AND_HEIGHT_PATCH_1_13C_HPP_
 
 #include <sgd2mapi.hpp>
-#include "../../../../helper/abstract_version_patch.hpp"
-#include "../../../../helper/patch_address_and_size.hpp"
+#include "helper/abstract_version_patch.hpp"
+#include "helper/patch_address_and_size.hpp"
 
 namespace sgd2fr {
 namespace d2gfx {

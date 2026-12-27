@@ -49,7 +49,7 @@
 
 #include <stdint.h>
 
-#include "../../../../sgd2mapi_extension/game_variable/d2gfx/is_perspective_mode_enabled.hpp"
+#include "sgd2mapi_extension/game_variable/d2gfx/is_perspective_mode_enabled.hpp"
 
 namespace sgd2fr::patches {
 namespace {

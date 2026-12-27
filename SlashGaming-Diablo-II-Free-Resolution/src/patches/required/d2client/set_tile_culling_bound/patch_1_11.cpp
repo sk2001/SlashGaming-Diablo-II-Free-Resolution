@@ -49,8 +49,8 @@
 
 #include <sgd2mapi.hpp>
 
-#include "../../../../helper/abstract_version_patch.hpp"
-#include "../../../../helper/patch_address_and_size.hpp"
+#include "helper/abstract_version_patch.hpp"
+#include "helper/patch_address_and_size.hpp"
 #include "patch_1_11_shim.h"
 
 namespace sgd2fr {

@@ -50,7 +50,7 @@
 #include <sgd2mapi.hpp>
 #include "patch_1_09d.hpp"
 #include <wchar.h>
-#include "../../../../helper/unsupported_game_version.hpp"
+#include "helper/unsupported_game_version.hpp"
 
 namespace sgd2fr {
 namespace d2common {

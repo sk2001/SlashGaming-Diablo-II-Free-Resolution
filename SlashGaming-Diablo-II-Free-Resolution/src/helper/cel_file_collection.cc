@@ -48,7 +48,7 @@
 #include <string>
 #include <unordered_map>
 
-#include "../compile_time_switch.hpp"
+#include "compile_time_switch.hpp"
 #include "custom_mpq.hpp"
 
 extern "C" {

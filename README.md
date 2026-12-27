@@ -28,7 +28,7 @@ Servers that permit SGD2FreeRes:
 - And more...
 
 ## Contribution
-SGD2FreeRes is coded in C++20 and compiles as a 32-bit DLL with Visual Studio 2022, CMake and NASM. It uses [a modified SlashGaming Diablo II Modding API](https://github.com/sk2001/SlashGaming-Diablo-II-API) as a submodule, and Git LFS for the icon.
+SGD2FreeRes is coded in C++20 and compiles as a 32-bit DLL with Visual Studio 2022, CMake and NASM. It uses [a modified SlashGaming Diablo II Modding API](https://github.com/sk2001/SlashGaming-Diablo-II-API) as a submodule.
 
 ```
 git submodule update --init --recursive
@@ -36,7 +36,7 @@ cmake -S . -B build -A Win32
 cmake --build build --config Release
 ```
 
-If the build fails because of paths longer than 260 characters, build from a shorter folder, for example through a drive letter created with `subst`.
+Keep the path of the repository under 88 characters: the longest source file would otherwise exceed the Windows limit of 260 characters.
 
 When you submit a pull request, you certify that the code in the pull request is AGPLv3+ compatible. You also certify that you have authorization to submit the pull request with the code changes. You certify that the merging of the pull request with those changes is authorized under the license terms of the AGPLv3+. Finally, you certify that the contribution is licensed under the AGPLv3+.
 

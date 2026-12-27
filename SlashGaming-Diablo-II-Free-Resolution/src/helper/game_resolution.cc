@@ -54,8 +54,8 @@
 #include <sgd2mapi_error.h>
 #include <wchar.h>
 #include <sgd2mapi.hpp>
-#include "../config.hpp"
-#include "../compile_time_switch.hpp"
+#include "config.hpp"
+#include "compile_time_switch.hpp"
 #include "checksum_hash.h"
 
 namespace sgd2fr {

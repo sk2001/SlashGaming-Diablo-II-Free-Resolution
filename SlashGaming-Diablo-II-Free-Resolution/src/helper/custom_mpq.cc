@@ -46,7 +46,7 @@
 #include "custom_mpq.hpp"
 
 #include <sgd2mapi.hpp>
-#include "../config.hpp"
+#include "config.hpp"
 
 namespace sgd2fr {
 namespace {

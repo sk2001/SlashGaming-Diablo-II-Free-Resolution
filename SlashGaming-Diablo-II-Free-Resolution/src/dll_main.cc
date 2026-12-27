@@ -45,7 +45,7 @@
 
 #include <windows.h>
 
-#include "../include/sgd2fml_mod_exports.h"
+#include "sgd2fml_mod_exports.h"
 
 #ifdef __cplusplus
 extern "C" {
