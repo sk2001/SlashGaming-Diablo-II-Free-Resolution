@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          submodules: recursive
+          submodules: true
 
       # The tag, the DLL version resource and the changelog must agree.
       - name: Check the version and write the release notes
@@ -47,8 +47,6 @@ jobs:
             '```'
           )
           $notes | Set-Content release-notes.md
-
-      - uses: ilammy/setup-nasm@v1
 
       - name: Configure
         run: cmake -S . -B build -A Win32 -DCMAKE_POLICY_VERSION_MINIMUM=3.5
