@@ -53,6 +53,7 @@
 #include "config.hpp"
 #include "helper/cel_file_collection.hpp"
 #include "helper/game_resolution.hpp"
+#include "helper/visible_rooms.hpp"
 #include "sgd2mapi_extension/sgd2mapi_extension.hpp"
 
 namespace sgd2fr {
@@ -982,6 +983,9 @@ static void DrawRightSide() {
 } // namespace
 
 void Sgd2fr_D2Client_DrawScreenBackground() {
+  // Called once a frame, after the world is drawn.
+  UpdateVisibleRooms();
+
   ::d2::ScreenOpenMode screen_open_mode =
       ::d2::d2client::GetScreenOpenMode();
 

@@ -49,6 +49,7 @@ set(CPP_FILES
     "${PROJECT_DIR}/src/helper/glide3x_d2dx.cpp"
     "${PROJECT_DIR}/src/helper/patch_address_and_size.cpp"
     "${PROJECT_DIR}/src/helper/position_realignment.cc"
+    "${PROJECT_DIR}/src/helper/visible_rooms.cpp"
     "${PROJECT_DIR}/src/patches/patches.cc"
     "${PROJECT_DIR}/src/sgd2mapi_extension/game_function/d2client_function/d2client_draw_screens.cpp"
     "${PROJECT_DIR}/src/sgd2mapi_extension/game_variable/d2gfx/is_perspective_mode_enabled.cpp"
