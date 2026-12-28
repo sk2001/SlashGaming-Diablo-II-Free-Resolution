@@ -170,6 +170,10 @@ constexpr std::string_view kIsTransparentScreenBackgroundKey =
     "Transparent Screen Background?";
 constexpr bool kDefaultIsTransparentScreenBackground = false;
 
+// Loads the rooms that a wide screen shows beyond those around the player
+constexpr std::string_view kIsLoadVisibleRoomsKey = "Load Visible Rooms?";
+constexpr bool kDefaultIsLoadVisibleRooms = false;
+
 // Is 800 Interface Bar Enabled
 constexpr std::string_view kIs800InterfaceBarEnabledKey =
     "Use 800 Interface Bar?";
@@ -451,6 +455,14 @@ bool AddMissingConfigEntries(
         kDefaultIsTransparentScreenBackground,
         kMainEntryKey,
         kIsTransparentScreenBackgroundKey
+    );
+  }
+
+  if (!config_reader.HasBool(kMainEntryKey, kIsLoadVisibleRoomsKey)) {
+    config_reader.SetDeepBool(
+        kDefaultIsLoadVisibleRooms,
+        kMainEntryKey,
+        kIsLoadVisibleRoomsKey
     );
   }
 
@@ -785,6 +797,22 @@ bool IsTransparentScreenBackground() {
 
   // The game is only made to draw the world under the panels in 1.14D.
   return is_transparent_screen_background
+      && ::d2::game_version::GetRunning() == ::d2::GameVersion::kLod1_14D;
+}
+
+bool IsLoadVisibleRooms() {
+  static bool is_load_visible_rooms;
+
+  std::call_once(
+      GetOnceFlag(kMainEntryKey, kIsLoadVisibleRoomsKey),
+      [=] () {
+        is_load_visible_rooms = GetConfigReader()
+            .GetBool(kMainEntryKey, kIsLoadVisibleRoomsKey);
+      }
+  );
+
+  // The addresses in the game are only known for 1.14D.
+  return is_load_visible_rooms
       && ::d2::game_version::GetRunning() == ::d2::GameVersion::kLod1_14D;
 }
 

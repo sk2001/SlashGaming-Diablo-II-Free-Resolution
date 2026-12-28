@@ -8,6 +8,7 @@ This is a modified version of [SlashGaming Diablo II Free Resolution](https://gi
 - Automatically adjusts the positions of inventory and UI elements, using 800x600 as a base for positions.
 - Allows limited customization of the UI.
 - On 1.14D, can leave the game world visible around the inventory, character and stash panels, instead of the stone background (`Transparent Screen Background?`, off by default).
+- On 1.14D, can also draw the parts of the map that a screen taller than 600 pixels shows beyond those the game loads (`Load Visible Rooms?`, off by default). Monsters still only appear near the player.
 
 ## Compatibility
 - Supports 1.09D, 1.13C, 1.13D, and 1.14D. Other versions are left unmodified.
